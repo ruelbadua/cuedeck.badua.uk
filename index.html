@@ -1,0 +1,707 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f141c">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="assets/favicon/favicon.ico" sizes="48x48">
+  <link rel="icon" href="assets/favicon/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta property="og:site_name" content="CueDeck">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/brand/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <title>CueDeck: Worship presentation software for churches</title>
+  <meta name="description" content="CueDeck is offline worship presentation software for churches. Songs with chords, Scripture, slides, stage display, phone remote and live streaming. Free forever plan, no account, no subscription.">
+  <meta property="og:title" content="CueDeck: Worship presentation software for churches">
+  <meta property="og:description" content="Songs, Scripture, slides, stage display and streaming in one calm, offline app. Free forever for small churches.">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+    <symbol id="i-offline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h.01"/><path d="M8.5 16.43a5 5 0 0 1 7 0"/><path d="M5 12.86a10 10 0 0 1 5.17-2.69"/><path d="M19 12.86a10 10 0 0 0-2-1.52"/><path d="M2 8.82a15 15 0 0 1 4.18-2.64"/><path d="M22 8.82a15 15 0 0 0-11.29-3.76"/><path d="m2 2 20 20"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h.01"/><path d="M3 18h.01"/><path d="M3 6h.01"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M8 6h13"/></symbol>
+    <symbol id="i-music" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
+    <symbol id="i-slides" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h20"/><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"/><path d="m7 21 5-5 5 5"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/></symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></symbol>
+    <symbol id="i-radio" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 13 5.22 3.48a.5.5 0 0 0 .78-.42V7.87a.5.5 0 0 0-.75-.43L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4.7a.7.7 0 0 0-1.2-.5L6.41 7.59A1.4 1.4 0 0 1 5.42 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.42a1.4 1.4 0 0 1 1 .41l3.38 3.39a.7.7 0 0 0 1.2-.5z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.36 18.36a9 9 0 0 0 0-12.72"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="4" y1="21" y2="14"/><line x1="4" x2="4" y1="10" y2="3"/><line x1="12" x2="12" y1="21" y2="12"/><line x1="12" x2="12" y1="8" y2="3"/><line x1="20" x2="20" y1="21" y2="16"/><line x1="20" x2="20" y1="12" y2="3"/><line x1="2" x2="6" y1="14" y2="14"/><line x1="10" x2="14" y1="8" y2="8"/><line x1="18" x2="22" y1="16" y2="16"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.38-5.26 5.66.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></symbol>
+    <symbol id="i-windows" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.1 10.4 4v7.1H3zm0 13.8 7.4 1.1v-7H3zm8.2 1.2L21 21.5v-8.4h-9.8zm0-16.2v7.2H21V2.5z"/></symbol>
+  </defs>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="container nav__inner">
+    <a class="nav__logo" href="index.html" aria-label="CueDeck home"><img src="assets/brand/logo-horizontal-on-dark.svg" alt="CueDeck" width="133" height="34"></a>
+    <ul class="nav__links">
+      <li><a href="features.html">Features</a></li>
+      <li><a href="index.html#stage">Stage &amp; Remote</a></li>
+      <li><a href="index.html#pricing">Pricing</a></li>
+      <li><a href="index.html#faq">FAQ</a></li>
+      <li><a href="download.html">Download</a></li>
+    </ul>
+    <div class="nav__cta">
+      <a class="btn btn--ghost btn--sm" href="index.html#pricing">Buy Pro</a>
+      <a class="btn btn--primary btn--sm" href="download.html"><svg><use href="#i-download"/></svg>Download free</a>
+      <button class="nav__toggle" aria-label="Menu" aria-expanded="false"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="grid-bg"></div>
+    <div class="glow glow--a"></div>
+    <div class="glow glow--b"></div>
+    <div class="container">
+      <div class="hero__content">
+        <a class="hero__badge reveal" href="#pricing"><b>NEW</b> 30-day free trial of every Studio feature, no sign-up</a>
+        <h1 class="reveal" data-delay="1">Every cue, <span class="grad-text">right on time.</span></h1>
+        <p class="lead reveal" data-delay="2">CueDeck is worship presentation software that runs your whole service: songs with chords, Scripture, slides, media, stage display, phone remote and live streaming. Offline, calm and ready for Sunday.</p>
+        <div class="hero__actions reveal" data-delay="3">
+          <a class="btn btn--primary" href="download.html"><svg><use href="#i-windows"/></svg>Download free for Windows</a>
+          <a class="btn btn--ghost" href="features.html">Explore features <svg><use href="#i-arrow"/></svg></a>
+        </div>
+        <div class="hero__meta reveal" data-delay="3">
+          <span><svg><use href="#i-check"/></svg>Free forever plan</span>
+          <span><svg><use href="#i-check"/></svg>No account or subscription</span>
+          <span><svg><use href="#i-check"/></svg>Works without internet</span>
+        </div>
+      </div>
+
+      <div class="hero__stage">
+        <div class="float-chip float-chip--1">
+          <span class="ic" style="background:rgba(62,207,142,.15);color:var(--ok)"><svg width="18" height="18"><use href="#i-phone"/></svg></span>
+          <span>Phone remote connected<small>Worship leader · iPhone</small></span>
+        </div>
+        <div class="float-chip float-chip--2">
+          <span class="ic" style="background:rgba(255,85,85,.15);color:var(--live)"><svg width="18" height="18"><use href="#i-radio"/></svg></span>
+          <span>Streaming to 3 destinations<small>YouTube · Facebook · SRT</small></span>
+        </div>
+        <div class="float-chip float-chip--3">
+          <span class="ic" style="background:rgba(240,138,75,.15);color:var(--cue-orange)"><svg width="18" height="18"><use href="#i-music"/></svg></span>
+          <span>Key changed to G for today<small>Chords sent to stage</small></span>
+        </div>
+
+        <!-- Product mock, styled after the CueDeck operator window -->
+        <div class="app" data-demo role="img" aria-label="The CueDeck operator window with a service order, slide thumbnails and preview and live monitors">
+          <div class="app__titlebar">
+            <div class="app__brand"><img src="assets/brand/icon.svg" alt="">CueDeck</div>
+            <div class="app__tabs">
+              <span class="app__tab is-on">Services</span>
+              <span class="app__tab">Songs</span>
+              <span class="app__tab">Bible</span>
+              <span class="app__tab">Media</span>
+              <span class="app__tab">Presentations</span>
+            </div>
+            <span class="app__spacer"></span>
+            <span class="app__pill">Stage · Tablet</span>
+            <span class="app__pill app__pill--live">LIVE</span>
+          </div>
+          <div class="app__body">
+            <aside class="app__side">
+              <div class="app__label">Sunday Service · 10:00</div>
+              <ul class="svc">
+                <li><i style="background:#8b94a9">C</i>Countdown<small>5:00</small></li>
+                <li><i style="background:#3aa0ee">T</i>Welcome<small>2:00</small></li>
+                <li class="h">Worship</li>
+                <li class="is-on is-live"><i style="background:#f08a4b">S</i>Amazing Grace<small>LIVE</small></li>
+                <li><i style="background:#f08a4b">S</i>Holy, Holy, Holy<small>G</small></li>
+                <li><i style="background:#f08a4b">S</i>Be Thou My Vision<small>D</small></li>
+                <li class="h">Word</li>
+                <li><i style="background:#3ecf8e">B</i>John 3:16-17<small>KJV</small></li>
+                <li><i style="background:#a78bfa">P</i>Sermon: Grace Found<small>24</small></li>
+                <li><i style="background:#f5a524">V</i>Announcements loop<small>1:30</small></li>
+                <li><i style="background:#3aa0ee">T</i>Benediction<small>1:00</small></li>
+              </ul>
+            </aside>
+            <div class="app__main">
+              <div class="app__mainhead"><b>Amazing Grace</b><span>Key G · Verse, Verse, Chorus, Verse</span></div>
+              <div class="slides">
+                <div class="slide"><div class="slide__img bg-1 bg-motion">Amazing grace! How sweet the sound<br>That saved a wretch like me!</div><div class="slide__cap"><b>Verse 1</b>1</div></div>
+                <div class="slide is-live"><div class="slide__img bg-1 bg-motion">I once was lost, but now am found;<br>Was blind, but now I see.</div><div class="slide__cap"><b>Verse 1</b>2</div></div>
+                <div class="slide is-preview"><div class="slide__img bg-4 bg-motion">'Twas grace that taught my heart to fear,<br>And grace my fears relieved;</div><div class="slide__cap"><b>Verse 2</b>3</div></div>
+                <div class="slide"><div class="slide__img bg-4 bg-motion">How precious did that grace appear<br>The hour I first believed.</div><div class="slide__cap"><b>Verse 2</b>4</div></div>
+                <div class="slide"><div class="slide__img bg-2 bg-motion">Through many dangers, toils and snares,<br>I have already come;</div><div class="slide__cap"><b>Verse 3</b>5</div></div>
+                <div class="slide"><div class="slide__img bg-2 bg-motion">'Tis grace hath brought me safe thus far,<br>And grace will lead me home.</div><div class="slide__cap"><b>Verse 3</b>6</div></div>
+              </div>
+              <div class="timer"><small>Service clock · on time</small><b data-countdown="1712">28:32</b></div>
+            </div>
+            <aside class="app__right">
+              <div>
+                <div class="mon__head">Preview <span class="tag">NEXT</span></div>
+                <div class="mon__screen bg-4 bg-motion" data-preview-screen><span class="mon__text" data-preview-text>'Twas grace that taught my heart to fear,<br>And grace my fears relieved;</span></div>
+              </div>
+              <div>
+                <div class="mon__head">Live <span class="tag tag--live">ON AIR</span></div>
+                <div class="mon__screen mon__screen--live bg-1 bg-motion" data-live-screen><span class="mon__text" data-live-text>I once was lost, but now am found;<br>Was blind, but now I see.</span></div>
+              </div>
+              <div class="controls">
+                <span>Black</span><span>Clear</span><span>Freeze</span><span>Logo</span>
+                <span class="go">GO LIVE ▸</span>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TRUST STRIP ============ -->
+  <section class="strip">
+    <div class="container strip__inner">
+      <span class="strip__item"><svg><use href="#i-offline"/></svg>Runs fully offline</span>
+      <span class="strip__item"><svg><use href="#i-shield"/></svg>No account, no tracking</span>
+      <span class="strip__item"><svg><use href="#i-globe"/></svg>14 interface languages</span>
+      <span class="strip__item"><svg><use href="#i-heart"/></svg>Free plan, forever</span>
+      <span class="strip__item"><svg><use href="#i-lock"/></svg>Your content is never locked</span>
+    </div>
+  </section>
+
+  <!-- ============ PILLARS ============ -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head center reveal">
+        <span class="eyebrow">Built for Sunday</span>
+        <h2>Everything your service needs, <span class="grad-text">nothing in the way.</span></h2>
+        <p class="lead">From the first countdown to the benediction, CueDeck keeps the volunteer at the computer calm and the room focused on worship.</p>
+      </div>
+      <div class="grid grid--3">
+        <article class="card reveal">
+          <div class="icon"><svg><use href="#i-list"/></svg></div>
+          <h3>Plan the whole service</h3>
+          <p>Songs, Scripture, slides, videos, countdowns, cameras and web pages in one order, with planned times, a service clock and overrun warnings.</p>
+        </article>
+        <article class="card reveal" data-delay="1">
+          <div class="icon icon--orange"><svg><use href="#i-zap"/></svg></div>
+          <h3>Preview first, then go live</h3>
+          <p>Clicking a slide only previews it. Go Live, Black, Clear and Freeze are one key away, so nothing reaches the screen by accident.</p>
+        </article>
+        <article class="card reveal" data-delay="2">
+          <div class="icon icon--green"><svg><use href="#i-offline"/></svg></div>
+          <h3>Reliable without internet</h3>
+          <p>Everything lives on your computer. If the Wi-Fi drops or a display is unplugged, your service carries on and the live state is kept.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MODULE SHOWCASE ============ -->
+  <section class="section" id="modules" style="padding-top:0">
+    <div class="container">
+      <div class="section-head center reveal">
+        <span class="eyebrow">One app, every module</span>
+        <h2>Songs, Scripture and slides, <span class="grad-text">beautifully together.</span></h2>
+      </div>
+
+      <div class="tabs reveal" role="tablist" aria-label="CueDeck modules">
+        <button class="tab" role="tab" aria-selected="true" aria-controls="p-songs" id="t-songs"><svg><use href="#i-music"/></svg>Songs</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p-bible" id="t-bible" tabindex="-1"><svg><use href="#i-book"/></svg>Scripture</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p-pres" id="t-pres" tabindex="-1"><svg><use href="#i-slides"/></svg>Presentations</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p-media" id="t-media" tabindex="-1"><svg><use href="#i-image"/></svg>Media</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p-output" id="t-output" tabindex="-1"><svg><use href="#i-monitor"/></svg>Live output</button>
+      </div>
+
+      <!-- Songs -->
+      <div class="panel is-active" role="tabpanel" id="p-songs" aria-labelledby="t-songs">
+        <div>
+          <h3>A song library that understands worship teams</h3>
+          <p>Paste lyrics and CueDeck splits them into sections and slides for you. Arrange, transpose and send chords to the band, without touching what is live.</p>
+          <ul class="checks">
+            <li>Song Studio: sections, arrangements, a second language, notes</li>
+            <li>Inline [G] chords, transposing, Nashville numbers and capo</li>
+            <li>A key for today's service only, chords on the stage display</li>
+            <li>Import OpenLyrics, SongSelect, ProPresenter .pro6/.pro and plain text</li>
+            <li>CCLI numbers, usage history, reports and credit lines</li>
+          </ul>
+        </div>
+        <div class="panel__visual">
+          <div class="mock">
+            <div class="mock__bar"><i></i><i></i><i></i><span>Song Studio · Be Thou My Vision</span></div>
+            <div class="mock__body" style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+              <div class="lyric">
+                <div class="lyric__sec"><b style="background:#3aa0ee">V1</b><span>Be Thou my vision, O Lord of my heart</span></div>
+                <div class="lyric__sec"><b style="background:#3aa0ee">V2</b><span>Be Thou my wisdom, and Thou my true word</span></div>
+                <div class="lyric__sec"><b style="background:#f08a4b">V3</b><span>Riches I heed not, nor man's empty praise</span></div>
+                <div class="lyric__sec"><b style="background:#3ecf8e">V4</b><span>High King of heaven, my victory won</span></div>
+                <div class="kbd-row"><span class="kbd">Key D → E</span><span class="kbd">Capo 2</span><span class="kbd">1-4-5</span></div>
+              </div>
+              <div style="background:#000;border-radius:10px;padding:14px;display:grid;gap:12px;align-content:start">
+                <div class="stage__lbl">Stage · chords</div>
+                <div class="chord-line"><em>E&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;B/D#&nbsp;&nbsp;C#m</em>Be Thou my vision,</div>
+                <div class="chord-line"><em>A&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;B</em>O Lord of my heart;</div>
+                <div class="chord-line"><em>E&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;A&nbsp;&nbsp;&nbsp;E</em>Naught be all else to me,</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scripture -->
+      <div class="panel" role="tabpanel" id="p-bible" aria-labelledby="t-bible" hidden>
+        <div>
+          <h3>Scripture in seconds, in any translation</h3>
+          <p>Type a reference and it is ready. Show verse ranges, combine verses on one slide, or put two translations side by side for bilingual congregations.</p>
+          <ul class="checks">
+            <li>Fast reference search, ranges and multi-verse selection</li>
+            <li>Two translations side by side</li>
+            <li>Zefania, OSIS, OpenSong, Beblia, USFX, USFM and native formats</li>
+            <li>Download catalogue to add Bibles in a few clicks</li>
+            <li>Scripture styles that match your songs</li>
+          </ul>
+        </div>
+        <div class="panel__visual">
+          <div class="mock">
+            <div class="mock__bar"><i></i><i></i><i></i><span>Bible · John 3</span></div>
+            <div class="mock__body split">
+              <div class="verse-list">
+                <div class="verse"><sup>15</sup>That whosoever believeth in him should not perish…</div>
+                <div class="verse is-on"><sup>16</sup>For God so loved the world, that he gave his only begotten Son…</div>
+                <div class="verse is-on"><sup>17</sup>For God sent not his Son into the world to condemn the world…</div>
+                <div class="verse"><sup>18</sup>He that believeth on him is not condemned…</div>
+              </div>
+              <div class="mock__screen bg-3 bg-motion" style="font-size:13px">For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.<small>John 3:16 · KJV</small></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Presentations -->
+      <div class="panel" role="tabpanel" id="p-pres" aria-labelledby="t-pres" hidden>
+        <div>
+          <h3>Design slides, or bring your PowerPoint</h3>
+          <p>A full slide designer with layers, shapes, images, video, cameras and web content. Or import PowerPoint with high fidelity, including Morph, fonts and pictures.</p>
+          <ul class="checks">
+            <li>Text boxes, shapes, images, video, web pages and live cameras</li>
+            <li>IN/OUT text animations, 10 text directions, vertical and angled text</li>
+            <li>PowerPoint (.pptx), PDF and photo import</li>
+            <li>Per-slide transitions, presenter notes and background music</li>
+            <li>Built-in templates for sermons, announcements and events</li>
+          </ul>
+        </div>
+        <div class="panel__visual">
+          <div class="mock">
+            <div class="mock__bar"><i></i><i></i><i></i><span>Slide Designer · Sermon: Grace Found</span></div>
+            <div class="mock__body" style="display:grid;grid-template-columns:90px 1fr;gap:12px">
+              <div style="display:grid;gap:8px;align-content:start">
+                <div class="bg-2" style="aspect-ratio:16/9;border-radius:6px;border:2px solid #1e88d9"></div>
+                <div class="bg-5" style="aspect-ratio:16/9;border-radius:6px"></div>
+                <div class="bg-6" style="aspect-ratio:16/9;border-radius:6px"></div>
+                <div class="bg-1" style="aspect-ratio:16/9;border-radius:6px"></div>
+              </div>
+              <div class="mock__screen bg-2 bg-motion" style="position:relative;font-size:22px;font-family:var(--font-display)">
+                <span style="outline:1.5px dashed #3aa0ee;outline-offset:8px;border-radius:2px">Grace Found<small style="font-family:var(--font-body)">Ephesians 2:8-9</small></span>
+                <span style="position:absolute;right:12px;bottom:10px;font-size:10px;background:rgba(0,0,0,.5);padding:3px 8px;border-radius:5px;font-family:var(--font-body)">Animation · Rise in</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Media -->
+      <div class="panel" role="tabpanel" id="p-media" aria-labelledby="t-media" hidden>
+        <div>
+          <h3>Motion loops and media, ready to play</h3>
+          <p>Over 40 built-in motion backgrounds you can recolour, plus your images, videos and audio, organised in one fast library.</p>
+          <ul class="checks">
+            <li>40+ built-in motion loops with a motion-loop editor</li>
+            <li>Video conversion on import and video markers</li>
+            <li>Stock photos and videos from Pexels, inside the app</li>
+            <li>Background music playlists with ducking under video</li>
+            <li>Files still in use are never erased</li>
+          </ul>
+        </div>
+        <div class="panel__visual">
+          <div class="mock">
+            <div class="mock__bar"><i></i><i></i><i></i><span>Media · Motion loops</span></div>
+            <div class="mock__body">
+              <div class="media-grid">
+                <div class="bg-1 bg-motion"><span>Cue Glow</span></div>
+                <div class="bg-2 bg-motion"><span>Dawn</span></div>
+                <div class="bg-3 bg-motion"><span>Aurora</span></div>
+                <div class="bg-4 bg-motion"><span>Tide</span></div>
+                <div class="bg-5 bg-motion"><span>Ember</span></div>
+                <div class="bg-6 bg-motion"><span>Slate</span></div>
+                <div class="bg-4 bg-motion" style="filter:hue-rotate(60deg)"><span>Violet</span></div>
+                <div class="bg-1 bg-motion" style="filter:hue-rotate(-40deg)"><span>Lagoon</span></div>
+              </div>
+              <div class="kbd-row"><span class="kbd">Images</span><span class="kbd">Videos</span><span class="kbd">Audio</span><span class="kbd" style="border-color:#1e88d9;color:#fff">Motion</span><span class="kbd">Pexels</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Output -->
+      <div class="panel" role="tabpanel" id="p-output" aria-labelledby="t-output" hidden>
+        <div>
+          <h3>Any screen, any shape, total control</h3>
+          <p>Audience screens, stage display, LED walls and shaped screens, with output mapping, edge blending and fill and key for your video switcher.</p>
+          <ul class="checks">
+            <li>Preview and Live monitors, Black, Clear, Freeze and live zoom</li>
+            <li>Transitions, rehearsal mode, auto-advance and aspect ratio</li>
+            <li>LED walls, output mapping, edge blending, fill and key</li>
+            <li>Logo watermark, announcement loops, messages, lower thirds</li>
+            <li>12 countdown designs, also usable as service items</li>
+          </ul>
+        </div>
+        <div class="panel__visual">
+          <div class="mock">
+            <div class="mock__bar"><i></i><i></i><i></i><span>Screens · Output mapping</span></div>
+            <div class="mock__body" style="display:grid;gap:12px">
+              <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">
+                <div class="mock__screen bg-1 bg-motion" style="padding:8px;font-size:9px;clip-path:polygon(0 0,100% 6%,100% 94%,0 100%)">Audience · Left</div>
+                <div class="mock__screen bg-1 bg-motion" style="padding:8px;font-size:9px">Audience · Centre</div>
+                <div class="mock__screen bg-1 bg-motion" style="padding:8px;font-size:9px;clip-path:polygon(0 6%,100% 0,100% 100%,0 94%)">Audience · Right</div>
+              </div>
+              <div class="kbd-row" style="margin:0"><span class="kbd kbd--live">GO LIVE</span><span class="kbd">Black (B)</span><span class="kbd">Clear text (F1)</span><span class="kbd">Freeze</span><span class="kbd">Zoom 120%</span><span class="kbd">Edge blend</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STAGE & REMOTE ============ -->
+  <section class="section" id="stage" style="background:linear-gradient(180deg,transparent,rgba(15,20,28,.8) 20%,rgba(15,20,28,.8) 80%,transparent)">
+    <div class="container">
+      <div class="row">
+        <div class="reveal">
+          <span class="eyebrow">Stage display &amp; remote</span>
+          <h2>Keep the whole team <span class="grad-text">on the same cue.</span></h2>
+          <p class="lead">Give the worship leader lyrics, chords, the next slide and the clock. Let the pastor advance slides from a phone. Send a quiet message to the stage when the sermon is running long.</p>
+          <ul class="checks">
+            <li>Stage layouts you design: current, next, chords, notes, clock, timers</li>
+            <li>Sermon notes paged on the stage display, and printable</li>
+            <li>Phone remote for slides, Bible, video and chat, with a QR code to join</li>
+            <li>Stage tablets, remote users with roles and their own codes</li>
+            <li>MIDI, macros, looks, hotkeys and scheduled actions</li>
+          </ul>
+        </div>
+        <div class="row__visual row__visual--stage reveal" data-delay="1">
+          <div class="stage" role="img" aria-label="Stage display showing the current lyric with chords, next slide, a clock and a message">
+            <div class="stage__box stage__now">
+              <div class="stage__lbl">Now · Verse 1</div>
+              <em>G&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;G7&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;C&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;G</em>
+              Amazing grace! How sweet the sound
+              <em style="margin-top:6px">G&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;D</em>
+              That saved a wretch like me!
+            </div>
+            <div class="stage__box">
+              <div class="stage__lbl">Sermon ends in</div>
+              <div class="stage__clock" data-countdown="74">1:14</div>
+            </div>
+            <div class="stage__box stage__next">
+              <div class="stage__lbl">Next</div>
+              I once was lost, but now am found…
+            </div>
+            <div class="stage__box stage__msg">✉ From the booth: Please invite everyone to the fellowship lunch.</div>
+          </div>
+          <div class="phone" aria-hidden="true">
+            <div class="phone__screen">
+              <div class="phone__slide bg-1 bg-motion">I once was lost, but now am found</div>
+              <div class="phone__btns"><span>‹ Prev</span><span>Next ›</span></div>
+              <div class="phone__qr"><i></i>Join with QR · PIN</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Streaming -->
+      <div class="row row--flip" id="streaming">
+        <div class="reveal">
+          <span class="eyebrow">CueDeck Studio</span>
+          <h2>Go live online, <span class="grad-text">straight from CueDeck.</span></h2>
+          <p class="lead">A built-in encoder streams your service to several destinations at once, with your slides over the camera. No extra software, no tangle of cables.</p>
+          <ul class="checks">
+            <li>RTMP/RTMPS, YouTube and SRT, several destinations at once</li>
+            <li>Reconnecting senders and congestion handling</li>
+            <li>Scheduled streams and viewer chat in the app</li>
+            <li>Cameras, green screen, PTZ (USB and VISCA over IP), phone cameras</li>
+            <li>Lyrics and lower thirds over the camera</li>
+          </ul>
+        </div>
+        <div class="row__visual reveal" data-delay="1">
+          <div class="stream" role="img" aria-label="A live stream preview with a lower third and three stream destinations">
+            <div class="stream__view">
+              <div class="stream__person"></div>
+              <span class="stream__badge">● LIVE 00:42:17</span>
+              <span class="stream__viewers">👁 1,284 watching</span>
+              <div class="lower-third"><b>Pastor Daniel Reyes</b><span>Grace Found · Ephesians 2</span></div>
+            </div>
+            <div class="stream__dest">
+              <div><b>YouTube</b><small>● 6.0 Mbps · healthy</small></div>
+              <div><b>Facebook</b><small>● 4.5 Mbps · healthy</small></div>
+              <div><b>SRT · Campus 2</b><small>● 8.0 Mbps · healthy</small></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STATS ============ -->
+  <section class="section--tight">
+    <div class="container">
+      <div class="stats reveal">
+        <div class="stat"><b class="grad-text">40+</b><span>built-in motion loops</span></div>
+        <div class="stat"><b class="grad-text">12</b><span>countdown designs</span></div>
+        <div class="stat"><b class="grad-text">14</b><span>interface languages</span></div>
+        <div class="stat"><b class="grad-text">7</b><span>Bible formats supported</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ IMPORTS ============ -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head center reveal">
+        <span class="eyebrow">Switching is easy</span>
+        <h2>Bring what you already have.</h2>
+        <p class="lead">Move your songs, slides and Bibles over in minutes. CueDeck reads the formats churches actually use.</p>
+      </div>
+    </div>
+    <div class="marquee" aria-label="Supported import formats">
+      <div class="marquee__track">
+        <span class="chip"><i style="background:#d24726"></i>PowerPoint <small>.pptx</small></span>
+        <span class="chip"><i style="background:#f08a4b"></i>ProPresenter <small>.pro6 / .pro</small></span>
+        <span class="chip"><i style="background:#3aa0ee"></i>OpenLyrics <small>.xml</small></span>
+        <span class="chip"><i style="background:#3ecf8e"></i>SongSelect <small>.usr / .txt</small></span>
+        <span class="chip"><i style="background:#e5484d"></i>PDF</span>
+        <span class="chip"><i style="background:#a78bfa"></i>Plain text lyrics</span>
+        <span class="chip"><i style="background:#1e88d9"></i>CueDeck files</span>
+        <span class="chip"><i style="background:#d24726"></i>PowerPoint <small>.pptx</small></span>
+        <span class="chip"><i style="background:#f08a4b"></i>ProPresenter <small>.pro6 / .pro</small></span>
+        <span class="chip"><i style="background:#3aa0ee"></i>OpenLyrics <small>.xml</small></span>
+        <span class="chip"><i style="background:#3ecf8e"></i>SongSelect <small>.usr / .txt</small></span>
+        <span class="chip"><i style="background:#e5484d"></i>PDF</span>
+        <span class="chip"><i style="background:#a78bfa"></i>Plain text lyrics</span>
+        <span class="chip"><i style="background:#1e88d9"></i>CueDeck files</span>
+      </div>
+    </div>
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span class="chip"><i style="background:#3ecf8e"></i>Zefania <small>Bible</small></span>
+        <span class="chip"><i style="background:#3aa0ee"></i>OSIS <small>Bible</small></span>
+        <span class="chip"><i style="background:#f08a4b"></i>OpenSong <small>Bible</small></span>
+        <span class="chip"><i style="background:#a78bfa"></i>Beblia <small>Bible</small></span>
+        <span class="chip"><i style="background:#f5a524"></i>USFX <small>Bible</small></span>
+        <span class="chip"><i style="background:#1e88d9"></i>USFM <small>Bible</small></span>
+        <span class="chip"><i style="background:#8b94a9"></i>Photos &amp; images</span>
+        <span class="chip"><i style="background:#3ecf8e"></i>Zefania <small>Bible</small></span>
+        <span class="chip"><i style="background:#3aa0ee"></i>OSIS <small>Bible</small></span>
+        <span class="chip"><i style="background:#f08a4b"></i>OpenSong <small>Bible</small></span>
+        <span class="chip"><i style="background:#a78bfa"></i>Beblia <small>Bible</small></span>
+        <span class="chip"><i style="background:#f5a524"></i>USFX <small>Bible</small></span>
+        <span class="chip"><i style="background:#1e88d9"></i>USFM <small>Bible</small></span>
+        <span class="chip"><i style="background:#8b94a9"></i>Photos &amp; images</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PRICING ============ -->
+  <section class="section" id="pricing">
+    <div class="container">
+      <div class="section-head center reveal">
+        <span class="eyebrow">Simple, honest pricing</span>
+        <h2>Pay once. <span class="grad-text">Keep it for good.</span></h2>
+        <p class="lead">A small church can run a complete service on Free, forever. Pro and Studio are one-time purchases that cover every update of the major version.</p>
+      </div>
+
+      <div class="pricing">
+        <div class="plan reveal">
+          <div class="plan__name">Free</div>
+          <div class="plan__desc">Everything to run a full Sunday service.</div>
+          <div class="plan__price"><b>$0</b></div>
+          <div class="plan__note">Forever. No account needed.</div>
+          <ul class="checks">
+            <li>Unlimited services, songs and presentations</li>
+            <li>Chords, transposing, all song imports, CCLI reports</li>
+            <li>Every Bible format and the download catalogue</li>
+            <li>Stage display, layouts, tablets and phone remote</li>
+            <li>One audience screen, transitions, live zoom</li>
+            <li>Background music, ducking, 3 countdown designs</li>
+            <li>Backup, restore and automatic updates</li>
+          </ul>
+          <a class="btn btn--ghost btn--block" href="download.html"><svg><use href="#i-download"/></svg>Download free</a>
+        </div>
+
+        <div class="plan plan--featured reveal" data-delay="1">
+          <span class="plan__ribbon">Most popular · Save $5</span>
+          <div class="plan__name">Pro</div>
+          <div class="plan__desc">Production scale and automation for growing teams.</div>
+          <div class="plan__price"><b>$20</b><s>$25</s></div>
+          <div class="plan__note">One-time · one computer · all 1.x updates</div>
+          <ul class="checks">
+            <li class="plus">Everything in Free, plus:</li>
+            <li>Second audience screen</li>
+            <li>All countdown designs</li>
+            <li>Stock photos and videos, motion-loop editor</li>
+            <li>Macros, looks, MIDI and scheduled actions</li>
+            <li>Remote users with their own codes and roles</li>
+          </ul>
+          <a class="btn btn--primary btn--block" href="#" data-mail="Order CueDeck Pro licence" data-body="Hello Ruel,\n\nI would like to order CueDeck Pro ($20, discounted from $25), a one-time licence for one computer.\n\nLicensed to: (church or your name)\n\nRequest code:\n(copy the request code from Settings › Application › Licence and paste it here)\n\nPlease send me the payment details. Thank you!">Buy Pro</a>
+        </div>
+
+        <div class="plan reveal" data-delay="2">
+          <span class="plan__ribbon" style="background:var(--grad);color:#fff">Save $5</span>
+          <div class="plan__name">Studio</div>
+          <div class="plan__desc">Broadcast tools for churches that stream.</div>
+          <div class="plan__price"><b>$25</b><s>$30</s></div>
+          <div class="plan__note">One-time · one computer · all 1.x updates</div>
+          <ul class="checks">
+            <li class="plus">Everything in Pro, plus:</li>
+            <li>Built-in streaming to several destinations</li>
+            <li>SRT, scheduled streams and viewer chat</li>
+            <li>Slides and lower thirds over the camera</li>
+            <li>PTZ camera control (USB and VISCA over IP)</li>
+          </ul>
+          <a class="btn btn--orange btn--block" href="#" data-mail="Order CueDeck Studio licence" data-body="Hello Ruel,\n\nI would like to order CueDeck Studio ($25, discounted from $30), a one-time licence for one computer.\n\nLicensed to: (church or your name)\n\nRequest code:\n(copy the request code from Settings › Application › Licence and paste it here)\n\nPlease send me the payment details. Thank you!">Buy Studio</a>
+        </div>
+      </div>
+      <p class="pricing__foot reveal">Prices in US dollars. Try every Studio feature free for 30 days, no card and no sign-up. <a href="features.html#compare" style="color:var(--sky)">Compare plans in detail →</a></p>
+    </div>
+  </section>
+
+  <!-- ============ PROMISE ============ -->
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="promise reveal">
+        <span class="eyebrow">Our promise to your church</span>
+        <h2 style="max-width:720px">Your content is yours. <span class="grad-text">Your service is never interrupted.</span></h2>
+        <div class="promise__grid">
+          <div><b>Nothing is ever locked</b><span>Songs, slides and services are never hidden or deleted, on any plan, even after a trial ends.</span></div>
+          <div><b>No watermark, ever</b><span>The audience screen stays clean on Free. A running stream or screen is never stopped by a licence check.</span></div>
+          <div><b>No phone-home</b><span>No account, no usage tracking. Licences activate offline with a simple request code.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="section" id="faq" style="padding-top:0">
+    <div class="container">
+      <div class="section-head center reveal">
+        <span class="eyebrow">FAQ</span>
+        <h2>Questions, answered.</h2>
+      </div>
+      <div class="faq reveal">
+        <details open>
+          <summary>Is CueDeck really free?</summary>
+          <p>Yes. The Free plan runs a complete service forever: unlimited songs, services, Scripture, presentations, stage display and the phone remote. Pro and Studio add production scale, automation and broadcast tools.</p>
+        </details>
+        <details>
+          <summary>Does it need an internet connection?</summary>
+          <p>No. CueDeck is built to work offline. Everything is stored on your computer. You only need internet for optional things like automatic updates, stock media, Bible downloads and streaming.</p>
+        </details>
+        <details>
+          <summary>Which computers does it run on?</summary>
+          <p>CueDeck is a desktop app for Windows (64-bit). Connect a projector, TV or LED processor as a second display for the audience screen.</p>
+        </details>
+        <details>
+          <summary>How does the free trial work?</summary>
+          <p>On first run you get 30 days of every Studio feature, with no card and no sign-up. When it ends, CueDeck simply carries on as Free. Nothing you made is lost.</p>
+        </details>
+        <details>
+          <summary>How do I buy and activate a licence?</summary>
+          <p>In CueDeck, open Settings › Application › Licence, type your church name and copy the request code. Send it with your order by e-mail. You will receive a licence to paste into the same card, and it activates without internet. <a href="download.html#activate" style="color:var(--sky)">See the steps</a>.</p>
+        </details>
+        <details>
+          <summary>Can I move my licence to a new computer?</summary>
+          <p>Yes. Choose "Remove from this computer" to get a release code, send it in, and you will receive a licence for the new computer's request code.</p>
+        </details>
+        <details>
+          <summary>Can I import from ProPresenter, PowerPoint or SongSelect?</summary>
+          <p>Yes. CueDeck imports ProPresenter .pro6/.pro songs, PowerPoint (.pptx) with high fidelity, PDF, OpenLyrics, SongSelect files and plain text, and checks for duplicates before saving anything.</p>
+        </details>
+        <details>
+          <summary>What does a licence cover?</summary>
+          <p>Pro and Studio are one-time purchases per major version for one computer. A CueDeck 1 licence covers every 1.x update for good. More seats can be issued on request.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CTA ============ -->
+  <section class="section cta">
+    <div class="glow"></div>
+    <div class="container">
+      <img class="cta__mark" src="assets/brand/icon.svg" alt="" width="112" height="112">
+      <h2 class="reveal">Ready for Sunday?</h2>
+      <p class="lead reveal" data-delay="1">Download CueDeck free and have your first service ready in minutes.</p>
+      <div class="hero__actions reveal" data-delay="2">
+        <a class="btn btn--primary" href="download.html"><svg><use href="#i-windows"/></svg>Download for Windows</a>
+        <a class="btn btn--ghost" href="#pricing">See pricing</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <img src="assets/brand/logo-horizontal-on-dark.svg" alt="CueDeck" width="140" height="36">
+        <p>Offline worship presentation for churches. Songs, Scripture, slides, stage display and streaming, in one calm app built for Sunday.</p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <ul>
+          <li><a href="features.html">Features</a></li>
+          <li><a href="index.html#pricing">Pricing</a></li>
+          <li><a href="download.html">Download</a></li>
+          <li><a href="#" data-releases>Release notes</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="features.html#songs">Songs &amp; chords</a></li>
+          <li><a href="features.html#scripture">Scripture</a></li>
+          <li><a href="features.html#output">Live output</a></li>
+          <li><a href="features.html#streaming">Streaming</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <ul>
+          <li><a href="index.html#faq">FAQ</a></li>
+          <li><a href="download.html#activate">Activate a licence</a></li>
+          <li><a href="#" data-mail="CueDeck support">Contact support</a></li>
+          <li><a href="#" data-mail="Support CueDeck">Support the project</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>&copy; <span data-year>2026</span> CueDeck. Developed by Ruel Badua.</span>
+      <span>Made for churches everywhere. Soli Deo gloria.</span>
+    </div>
+  </div>
+</footer>
+<script src="js/main.js" defer></script>
+</body>
+</html>
