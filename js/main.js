@@ -6,6 +6,8 @@
   var SITE = {
     downloadUrl: 'https://github.com/ruelbadua/cuedeck-releases/releases/latest',
     releasesUrl: 'https://github.com/ruelbadua/cuedeck-releases/releases',
+    // The newest release is looked up here, and the Download button points straight at its .exe installer.
+    releasesApi: 'https://api.github.com/repos/ruelbadua/cuedeck-releases/releases/latest',
     // Orders and support address, assembled at run time to keep simple scrapers away.
     emailUser: 'itpro.bhadz',
     emailDomain: 'gmail.com'
@@ -13,8 +15,28 @@
 
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Download links
-  document.querySelectorAll('[data-download]').forEach(function (a) { a.href = SITE.downloadUrl; a.target = '_blank'; a.rel = 'noopener'; });
+  // Download links: start with the releases page, then swap in the newest installer file so the click downloads it directly.
+  var dlLinks = document.querySelectorAll('[data-download]');
+  dlLinks.forEach(function (a) { a.href = SITE.downloadUrl; a.target = '_blank'; a.rel = 'noopener'; });
+  if (dlLinks.length && window.fetch) {
+    fetch(SITE.releasesApi, { headers: { Accept: 'application/vnd.github+json' } })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (rel) {
+        var exe = (rel.assets || []).filter(function (x) { return /\.exe$/i.test(x.name); })[0];
+        if (!exe) return;
+        dlLinks.forEach(function (a) {
+          a.href = exe.browser_download_url;
+          a.removeAttribute('target');
+          a.setAttribute('download', exe.name);
+        });
+        var mb = (exe.size / 1048576).toFixed(0) + ' MB';
+        var ver = (rel.tag_name || '').replace(/^v/i, '');
+        document.querySelectorAll('[data-dl-info]').forEach(function (el) {
+          el.textContent = 'Version ' + ver + ' · ' + mb + ' · Windows installer (.exe)';
+        });
+      })
+      .catch(function () { /* Keep the releases page link if GitHub cannot be reached. */ });
+  }
   document.querySelectorAll('[data-releases]').forEach(function (a) { a.href = SITE.releasesUrl; a.target = '_blank'; a.rel = 'noopener'; });
 
   // E-mail links: data-mail="subject" and optional data-body

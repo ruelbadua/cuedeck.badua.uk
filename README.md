@@ -28,7 +28,7 @@ site.webmanifest      Web app manifest
 
 All in **`js/main.js`**, in the `SITE` block at the top:
 
-- `downloadUrl`: where every Download button goes. Now the latest release of `ruelbadua/cuedeck-releases`.
+- `downloadUrl` and `releasesApi`: the Download button on the download page looks up the newest release of `ruelbadua/cuedeck-releases` and points straight at its `.exe`, so the click starts the download. It also shows the version and size. If GitHub can't be reached, the button opens the releases page instead. Each new release you publish there is picked up automatically.
 - `releasesUrl`: the All releases / Release notes link.
 - `emailUser` and `emailDomain`: the address the Buy and Contact buttons open an e-mail to.
 
@@ -60,6 +60,8 @@ python3 -m http.server 8080
 
 1. Push this folder to a GitHub repository.
 2. Go to **Settings › Pages**, choose **Deploy from a branch**, pick `main` and `/ (root)`.
-3. To use your own domain, add it under **Custom domain**. GitHub creates a `CNAME` file for you.
+3. The `CNAME` file already sets the custom domain to **cuedeck.badua.uk**. Point it at GitHub Pages with a DNS record at your DNS provider:
+   `CNAME  cuedeck  ruelbadua.github.io`
+4. Once the domain shows as verified under **Settings › Pages**, tick **Enforce HTTPS**.
 
-For the best link previews on social media, change the `og:image` tag in each page's `<head>` to the full address once the site is live, for example `https://cuedeck.app/assets/brand/og-image.png`.
+Link previews use `https://cuedeck.badua.uk/assets/brand/og-image.png`. If the domain changes, update `CNAME` and the `og:image`, `og:url` and `canonical` tags in each page's `<head>`.
