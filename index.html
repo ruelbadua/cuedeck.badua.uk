@@ -1,748 +1,813 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ruel Guieb Badua</title>
-<meta name="description" content="Ruel Guieb Badua, IT professional and software and web developer. Builder of CueDeck, offline presentation software for live church services.">
-<meta name="theme-color" content="#0f141c">
-<link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="brand/favicon-32.png" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Ruel Guieb Badua: IT Professional &amp; Software and Web Developer">
-<meta property="og:description" content="Builder of CueDeck, offline presentation software for live church services.">
-<meta property="og:image" content="brand/og-image.png">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-/* VOICE occasion: a developer's personal site, confident, calm and polished
-   IDEA the site runs like CueDeck: tabbed navigation, a live operator window, cue-orange highlights
-   PICTURE the CueDeck window in the hero, opening on real screenshots, with a sample service tab beside them
-   COLOUR CueDeck navy stage #0f141c, tile blue #1768b4, cue orange #e0742f; white bands below, navy at night
-   TYPE Poppins (the CueDeck wordmark face) + Inter
-   LAYOUT laptop: pitch left, window right; tablet and phone: pitch, window, stats, with a slide-down menu */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1118);--ink:light-dark(#121722,#e8edf5);--mute:light-dark(#566173,#9aa7ba);--line:light-dark(#dfe4ec,#243044);--soft:light-dark(#f3f6fa,#111823);--card:light-dark(#ffffff,#121a26);--tint:light-dark(#eaf2fb,#16243a);--blue:light-dark(#1768b4,#4ea6ef);--orange:light-dark(#c95f22,#f08a4b);--navy:#0f141c;--navy2:#172131;--shadow:light-dark(0 18px 40px -24px #1a2b4a59,0 18px 40px -20px #000)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-body.lock{overflow:hidden}
-img{max-width:100%}
-[hidden]{display:none!important}
-a{color:inherit}
-h1,h2,h3{font-family:Poppins,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
-h2{font-size:clamp(28px,3.6vw,44px);font-weight:600}
-h3{font-size:19px;font-weight:600}
-.ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.band{padding-block:clamp(56px,7vw,104px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-.wrap{max-width:1200px;margin:0 auto}
-.lead{color:var(--mute);font-size:17px;max-width:62ch;margin:12px 0 0}
-.kick{display:inline-flex;align-items:center;gap:8px;font:600 14px Poppins,sans-serif;color:var(--blue);margin:0 0 12px;padding:5px 12px 5px 8px;border-radius:99px;background:var(--tint)}
-.kick .ic{width:17px;height:17px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:0 20px;border-radius:11px;font:600 15px Inter,sans-serif;text-decoration:none;border:1.5px solid transparent;cursor:pointer;transition:transform .2s,background .2s,box-shadow .2s,border-color .2s}
-.btn .ic{width:18px;height:18px;transition:transform .2s}
-.btn:hover{transform:translateY(-2px)}
-.btn:hover .ic.mv{transform:translateX(3px)}
-:focus-visible{outline:3px solid #f08a4b;outline-offset:2px}
-.b1{background:linear-gradient(180deg,#1b78cf,#1768b4);color:#fff;box-shadow:0 10px 24px -12px #1768b4}
-.b1:hover{box-shadow:0 14px 30px -10px #1768b4cc}
-.b2{border-color:#3a4a66;color:#eef3fa;background:#ffffff08}
-.b2:hover{background:#1a2536;border-color:#4e6385}
-.b3{border-color:var(--line);color:var(--ink);background:var(--card)}
-.b3:hover{border-color:var(--blue);color:var(--blue)}
-.tile{position:relative;width:32px;height:32px;border-radius:9px;background:linear-gradient(160deg,#2a86dc,#1768b4);display:grid;place-items:center;font:700 13px Poppins,sans-serif;color:#fff;flex:none}
-.tile::after{content:"";position:absolute;right:-3px;top:-3px;width:10px;height:10px;border-radius:50%;background:#e0742f;border:2px solid var(--navy)}
-/* progress + nav */
-.prog{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#1768b4,#4ea6ef,#e0742f);z-index:40}
-.nav{position:sticky;top:0;z-index:30;background:#0f141cd9;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#e9eef6;border-bottom:1px solid #1f2a3d;transition:box-shadow .3s,background .3s}
-.nav.up{background:#0f141cf2;box-shadow:0 10px 30px -12px #000a}
-.nav .in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px max(5vw,16px);max-width:1300px;margin:0 auto}
-.mark{flex:none;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
-.brand:hover .mark{transform:rotate(-10deg) scale(1.06)}
-.brand{display:flex;align-items:center;gap:11px;font:600 17px Poppins,sans-serif;text-decoration:none;white-space:nowrap}
-.ver{font:500 12px Inter,sans-serif;color:#9fb0c8;border:1px solid #2d3d5a;border-radius:6px;padding:1px 7px}
-.menu{display:flex;align-items:center;gap:2px}
-.menu a{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 14px;text-decoration:none;font:500 15px Inter,sans-serif;color:#c3cede;transition:color .2s}
-.menu a .ic{width:18px;height:18px;color:var(--c)}
-.menu a::after{content:"";position:absolute;left:14px;right:14px;bottom:4px;height:2px;border-radius:2px;background:#4ea6ef;transform:scaleX(0);transition:transform .25s}
-.menu a:hover{color:#fff}
-.menu a.on{color:#4ea6ef}
-.menu a.on::after,.menu a:hover::after{transform:scaleX(1)}
-.menu a.cta{margin-left:10px;border-radius:10px;background:linear-gradient(180deg,#1b78cf,#1768b4);color:#fff;padding:0 18px;font-weight:600;min-height:44px}
-.menu a.cta::after{display:none}
-.menu a.cta .ic{color:#fff}
-.burger{display:none;width:46px;height:46px;border-radius:10px;border:1px solid #2d3d5a;background:#172131;color:#fff;cursor:pointer;place-items:center}
-.burger .ic{width:22px;height:22px}
-.drawer{position:fixed;inset:0;z-index:29;background:#05080dcc;opacity:0;pointer-events:none;transition:opacity .25s}
-.drawer.open{opacity:1;pointer-events:auto}
-.panel{position:absolute;left:0;right:0;top:0;padding:78px max(5vw,16px) 24px;background:#0f141c;border-bottom:1px solid #243049;transform:translateY(-16px);transition:transform .3s;display:grid;gap:6px}
-.drawer.open .panel{transform:none}
-.panel a{display:flex;align-items:center;gap:14px;min-height:56px;padding:0 16px;border-radius:12px;text-decoration:none;color:#e6edf6;font:500 17px Inter,sans-serif;background:#141c29;border:1px solid #1f2a3d}
-.panel a .ic{color:var(--c);width:22px;height:22px}
-.panel a small{margin-left:auto;color:#7f90aa;font-size:13px}
-.panel a.on{border-color:#1768b4;background:#15233a}
-.panel a.cta{background:linear-gradient(180deg,#1b78cf,#1768b4);border-color:#1768b4;color:#fff;justify-content:center;font-weight:600;margin-top:6px}
-.panel a.cta .ic{color:#fff}
-/* hero */
-.hero{position:relative;background:var(--navy);color:#eef3fa;padding-top:clamp(36px,5vw,72px);overflow:hidden;isolation:isolate}
-.hero::before,.hero::after{content:"";position:absolute;z-index:-1;border-radius:50%;pointer-events:none}
-.hero::before{width:760px;height:760px;left:-220px;top:-320px;background:radial-gradient(closest-side,#1768b455,transparent)}
-.hero::after{width:620px;height:620px;right:-160px;bottom:-280px;background:radial-gradient(closest-side,#e0742f2e,transparent)}
-.grid-bg{position:absolute;inset:0;z-index:-1;background-image:radial-gradient(#ffffff14 1px,transparent 1px);background-size:26px 26px;mask-image:linear-gradient(180deg,#000 10%,transparent 90%);-webkit-mask-image:linear-gradient(180deg,#000 10%,transparent 90%)}
-.hgrid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(28px,4vw,60px);align-items:center}
-.hi{display:inline-flex;align-items:center;gap:10px;font:500 15px Inter,sans-serif;color:#cfe0f5;margin:0 0 16px;padding:6px 14px 6px 8px;border:1px solid #2a3a57;border-radius:99px;background:#ffffff08}
-.hi i{width:8px;height:8px;border-radius:50%;background:#3ccf7a;box-shadow:0 0 0 0 #3ccf7a88;animation:ping 2.2s infinite}
-@keyframes ping{70%{box-shadow:0 0 0 9px #3ccf7a00}100%{box-shadow:0 0 0 0 #3ccf7a00}}
-.hero h1{font-size:clamp(40px,5.6vw,68px);font-weight:700;background:linear-gradient(180deg,#fff 30%,#b9cbe3);-webkit-background-clip:text;background-clip:text;color:transparent}
-.role{display:flex;align-items:center;gap:10px;font:600 clamp(17px,2vw,21px) Poppins,sans-serif;color:#f08a4b;margin:14px 0 0}
-.role .ic{width:22px;height:22px}
-.pitch{font-size:18px;color:#c9d4e4;margin:14px 0 0;max-width:48ch}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;padding:0;list-style:none}
-.chips li{display:inline-flex;align-items:center;gap:7px;font-size:14px;padding:6px 12px 6px 9px;border-radius:99px;background:#18233a;border:1px solid #2a3a57;color:#d6e0ee;transition:border-color .2s,transform .2s}
-.chips li:hover{border-color:#4ea6ef;transform:translateY(-2px)}
-.chips .ic{width:16px;height:16px;color:#4ea6ef}
-.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-/* CueDeck window */
-.app{background:#0a0e14;border:1px solid #2a3850;border-radius:16px;overflow:hidden;box-shadow:0 40px 80px -36px #000,0 0 0 1px #ffffff08 inset;transform:perspective(1400px) rotateY(-4deg) rotateX(2deg);transition:transform .6s}
-.app:hover{transform:none}
-.bar{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#141c29;border-bottom:1px solid #243049;font-size:13px;color:#9fb0c8}
-.bar .tile{width:24px;height:24px;border-radius:7px;font-size:11px}.bar .tile::after{width:8px;height:8px;border-color:#141c29}
-.bar b{color:#e8eef7;font:600 14px Poppins,sans-serif}
-.live{margin-left:auto;display:flex;align-items:center;gap:6px;font-weight:600;color:#ffb184;white-space:nowrap}
-.live i{width:8px;height:8px;border-radius:50%;background:#e0742f;animation:pingo 2s infinite}
-@keyframes pingo{0%{box-shadow:0 0 0 0 #e0742f99}70%{box-shadow:0 0 0 7px #e0742f00}100%{box-shadow:0 0 0 0 #e0742f00}}
-.tabs2{display:flex;gap:2px;padding:0 10px;background:#111926;border-bottom:1px solid #1f2a3d}
-.tabs2 button{position:relative;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 12px;background:none;border:0;color:#aebbd0;font:500 14px Inter,sans-serif;cursor:pointer}
-.tabs2 button .ic{width:16px;height:16px;color:var(--c)}
-.tabs2 button::after{content:"";position:absolute;left:10px;right:10px;bottom:0;height:2px;background:#4ea6ef;transform:scaleX(0);transition:transform .25s}
-.tabs2 button[aria-selected=true]{color:#4ea6ef}
-.tabs2 button[aria-selected=true]::after{transform:scaleX(1)}
-.tabs2 .cnt{margin-left:auto;align-self:center;font-size:12px;color:#7f90aa;white-space:nowrap}
-.scr{padding:12px;display:grid;gap:10px}
-.shot{display:block;width:100%;border-radius:10px;border:1px solid #2a3a57;cursor:zoom-in;padding:0;background:#0a0e14;overflow:hidden;position:relative}
-.shot img{display:block;width:100%;height:auto;transition:transform .5s,opacity .35s}
-.shot:hover img{transform:scale(1.02)}
-.shot .zm{position:absolute;right:10px;bottom:10px;display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:#fff;background:#0f141ccc;border:1px solid #2d3d5a;border-radius:8px;padding:5px 9px;opacity:0;transition:opacity .2s}
-.shot:hover .zm,.shot:focus-visible .zm{opacity:1}
-.shot .zm .ic{width:14px;height:14px}
-.scr .shot{border:2px solid #e0742f}
-.scr .shot img{aspect-ratio:16/9.5;object-fit:cover;object-position:top}
-.scr .shot img.fade{opacity:0}
-.scap{display:flex;gap:12px;align-items:start;justify-content:space-between;min-height:62px}
-.scap p{margin:0;font-size:13px;color:#aebbd0;line-height:1.5}
-.scap b{display:block;color:#fff;font:600 14px Poppins,sans-serif}
-.arw{display:flex;gap:6px;flex:none}
-.arw button,.lbx-nav button{width:40px;height:40px;border-radius:9px;border:1px solid #2d3d5a;background:#172131;color:#fff;cursor:pointer;display:grid;place-items:center;transition:background .2s}
-.arw button:hover,.lbx-nav button:hover{background:#22304a}
-.dots{display:flex;gap:6px}
-.dots button{flex:1;height:24px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
-.dots button::before{content:"";width:100%;height:4px;border-radius:2px;background:#2a3a57;transition:background .3s}
-.dots button[aria-current=true]::before{background:linear-gradient(90deg,#e0742f,#f5a06c)}
-.body{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.5fr)}
-.sheet{list-style:none;margin:0;padding:8px;border-right:1px solid #1f2a3d;background:#0f151f}
-.sheet li{display:grid;grid-template-columns:42px minmax(0,1fr);gap:6px;padding:8px;border-radius:7px;font-size:13px;color:#aebbd0;border-left:3px solid transparent;transition:background .3s}
-.sheet li span{color:#6f809b;font-variant-numeric:tabular-nums}
-.sheet li small{display:block;color:#6f809b;font-size:12px}
-.sheet li.on{background:#1768b4;color:#fff;border-left-color:#e0742f}.sheet li.on span,.sheet li.on small{color:#cfe3f7}
-.outs{padding:12px;display:grid;gap:10px;align-content:start}
-.lab{font-size:12px;color:#7f90aa;display:flex;justify-content:space-between}
-.screen{aspect-ratio:16/9;border-radius:8px;display:grid;place-items:center;text-align:center;padding:6%;font:600 clamp(13px,1.5vw,19px)/1.35 Poppins,sans-serif;color:#fff;background:radial-gradient(120% 90% at 30% 20%,#2b5c9a,#14233d 55%,#0b111b);border:2px solid #e0742f}
-.screen small{display:block;font:500 12px Inter,sans-serif;color:#b9c9de;margin-top:8px}
-.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
-.mini{aspect-ratio:16/9;border-radius:6px;display:grid;place-items:center;text-align:center;padding:6%;font:500 11px/1.35 Poppins,sans-serif;color:#d8e2ef;background:#142034;border:1px solid #2a3a57}
-.stage{background:#000;color:#ffd7bf;text-align:left;place-items:start;font:600 11px/1.4 Inter,sans-serif}
-.stage em{font-style:normal;color:#4ea6ef}
-.foot{display:flex;gap:10px;align-items:center;padding:9px 14px;border-top:1px solid #1f2a3d;background:#111926;font-size:12px;color:#8fa0b9;flex-wrap:wrap}
-.foot kbd{font:600 12px Inter,sans-serif;background:#1d293c;border:1px solid #2d3d5a;border-radius:5px;padding:2px 7px;color:#dbe5f2}
-.clock{margin-left:auto;font:600 14px Poppins,sans-serif;color:#eef3fa;font-variant-numeric:tabular-nums}
-.note{display:flex;gap:8px;align-items:start;font-size:13px;color:#8394ad;margin:14px 0 0}
-.note .ic{width:16px;height:16px;margin-top:2px}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:clamp(40px,5vw,64px)}
-.stats div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:center;background:#ffffff06;border:1px solid #223049;border-radius:14px;padding:16px 18px;transition:border-color .2s,transform .2s}
-.stats div:hover{border-color:#3a5a88;transform:translateY(-2px)}
-.stats .ic{grid-row:1/3;width:44px;height:44px;padding:11px;border-radius:12px;background:#17263d;color:var(--c)}
-.stats b{font:700 clamp(24px,2.6vw,30px)/1 Poppins,sans-serif;color:#fff;font-variant-numeric:tabular-nums}
-.stats span{font-size:13px;color:#9fb0c8;line-height:1.35}
-/* section heads */
-.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:36px}
-.alt{background:var(--soft)}
-/* featured */
-.feat{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--card);box-shadow:var(--shadow)}
-.feat .art{position:relative;background:radial-gradient(90% 80% at 20% 10%,#1d3558,var(--navy) 70%);padding:clamp(18px,3vw,36px);display:grid;gap:14px;align-content:center}
-.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.plan{border-radius:11px;padding:12px;background:#152033;border:1px solid #22304a;border-top:3px solid var(--c);color:#dbe4f0;font-size:13px;line-height:1.45}
-.plan b{display:flex;align-items:center;gap:6px;font:600 15px Poppins,sans-serif;color:#fff;margin-bottom:2px}
-.plan .ic{width:16px;height:16px;color:var(--c)}
-.txt{padding:clamp(22px,3vw,40px)}
-.txt p{color:var(--mute);margin:10px 0 0}
-.ptop{display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
-.plogo{width:48px;height:48px;border-radius:13px;display:grid;place-items:center;color:#fff;background:linear-gradient(160deg,var(--c1),var(--c2));flex:none;box-shadow:0 8px 18px -10px var(--c2)}
-.plogo .ic{width:24px;height:24px}
-.status{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c);white-space:nowrap}
-.status::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
-.ticks{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:9px;font-size:15px}
-.ticks li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px}
-.ticks .ic{width:20px;height:20px;color:var(--blue);padding:3px;border-radius:6px;background:var(--tint);margin-top:1px}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0;padding:0;list-style:none}
-.tags li{font-size:13px;color:var(--blue);background:var(--tint);padding:3px 10px;border-radius:6px}
-.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-/* project cards */
-.grp{display:flex;align-items:center;gap:10px;margin:48px 0 18px;font:600 18px Poppins,sans-serif}
-.grp .ic{color:var(--orange)}
-.grp::after{content:"";flex:1;height:1px;background:var(--line)}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
-.card{position:relative;border:1px solid var(--line);border-radius:18px;background:var(--card);overflow:hidden;display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s,border-color .3s}
-.card:hover{transform:translateY(-5px);border-color:color-mix(in srgb,var(--blue) 55%,var(--line));box-shadow:var(--shadow)}
-.thumb{position:relative;background:radial-gradient(100% 90% at 20% 0%,#1d3558,var(--navy) 70%);padding:18px;height:180px;display:grid;place-items:center;overflow:hidden}
-.card .txt{flex:1;display:flex;flex-direction:column;padding:22px}
-.card h3{margin-top:2px}
-.card .acts{margin-top:auto;padding-top:18px}
-.card .btn{min-height:44px;padding:0 16px;font-size:14px}
-.term{width:100%;border-radius:9px;padding:14px;border:1px solid #2a3a57;color:#d8e2ef;font:500 13px/1.7 ui-monospace,Consolas,monospace;background:#0a0e14}
-/* skills */
-.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0}
-.tabs button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
-.tabs button .ic{width:17px;height:17px;color:var(--c)}
-.tabs button:hover{border-color:var(--blue)}
-.tabs button[aria-pressed=true]{background:#1768b4;border-color:#1768b4;color:#fff}
-.tabs button[aria-pressed=true] .ic{color:#fff}
-.tabs b{font-size:12px;font-weight:600;opacity:.7}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;padding:0;margin:0;list-style:none}
-.grid li{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px 12px 16px;border-radius:16px;background:var(--card);border:1px solid var(--line);text-align:center;transition:transform .25s,box-shadow .25s,border-color .25s;animation:pop .4s both}
-.grid li:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:color-mix(in srgb,var(--blue) 45%,var(--line))}
-@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.97)}}
-.logo{width:56px;height:56px;border-radius:14px;display:grid;place-items:center;background:light-dark(#f4f7fb,#1a2433);border:1px solid var(--line)}
-.logo svg{width:32px;height:32px}
-.logo.wide svg{width:48px;height:48px}
-.logo .ic{width:28px;height:28px;color:var(--c)}
-.grid b{font-weight:600;font-size:15px;line-height:1.25}
-.grid small{font-size:12px;color:var(--mute);margin-top:-6px}
-/* about */
-.cols{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,5vw,72px)}
-.prose p{margin:0 0 16px;font-size:17px}
-.facts{display:grid;gap:10px;margin:24px 0 0;padding:0;list-style:none}
-.facts li{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:15px}
-.facts .ic{width:36px;height:36px;padding:8px;border-radius:10px;background:var(--tint);color:var(--c)}
-.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-.links a{min-height:44px;display:inline-flex;align-items:center;gap:8px;padding:0 16px;border:1px solid var(--line);border-radius:11px;text-decoration:none;font-weight:500;background:var(--card);transition:border-color .2s,color .2s}
-.links a:hover{border-color:var(--blue);color:var(--blue)}
-.flow{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin:clamp(48px,6vw,72px) 0 0;padding:0;list-style:none}
-.flow li{position:relative;padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--card);transition:transform .25s,box-shadow .25s}
-.flow li:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
-.flow .ic{width:48px;height:48px;padding:12px;border-radius:14px;color:#fff;background:linear-gradient(160deg,var(--c1),var(--c2));margin-bottom:14px}
-.flow b{display:block;font:600 13px Poppins,sans-serif;color:var(--orange);margin-bottom:4px}
-.flow p{margin:6px 0 0;color:var(--mute);font-size:15px}
-.flow li:not(:last-child)::after{content:"";position:absolute;top:46px;right:-18px;width:18px;height:2px;background:linear-gradient(90deg,var(--line),var(--blue))}
-/* timeline */
-.tl{list-style:none;margin:32px 0 0;padding:0;display:grid}
-.tl li{display:grid;grid-template-columns:130px 48px minmax(0,1fr);gap:16px}
-.tl .when{font:600 15px Poppins,sans-serif;color:var(--mute);text-align:right;padding-top:12px;white-space:nowrap}
-.tl .dot{position:relative;display:flex;justify-content:center}
-.tl .dot::before{content:"";position:absolute;left:23px;top:0;bottom:0;width:2px;background:var(--line)}
-.tl li:last-child .dot::before{bottom:auto;height:24px}
-.tl .dot .ic{position:relative;width:48px;height:48px;padding:12px;border-radius:50%;background:var(--card);border:2px solid var(--blue);color:var(--blue)}
-.tl li.now .dot .ic{border-color:var(--orange);color:var(--orange);box-shadow:0 0 0 6px color-mix(in srgb,var(--orange) 15%,transparent)}
-.tl .what{padding:8px 0 36px}
-.tl .box{padding:18px 20px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
-.tl .box p{margin:8px 0 0;color:var(--mute)}
-.tl .at{display:flex;gap:6px;align-items:start;color:var(--blue);font-weight:500;font-size:15px;margin-top:4px}
-.tl .at .ic{width:16px;height:16px;margin-top:3px}
-/* contact */
-.contact{position:relative;background:var(--navy);color:#eef3fa;overflow:hidden;isolation:isolate}
-.contact::before{content:"";position:absolute;z-index:-1;width:700px;height:700px;right:-240px;top:-260px;border-radius:50%;background:radial-gradient(closest-side,#1768b440,transparent)}
-.contact .lead{color:#b8c5d8}
-.contact .kick{background:#17263d;color:#7fbcf2}
-.info{display:grid;gap:12px;margin:26px 0 0;padding:0;list-style:none}
-.info li{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:14px;background:#ffffff06;border:1px solid #223049}
-.info .ic{width:42px;height:42px;padding:10px;border-radius:12px;background:#17263d;color:var(--c)}
-.info small{display:block;color:#8fa0b9;font-size:13px}
-.info a,.info strong{font:600 16px Poppins,sans-serif;color:#fff;text-decoration:none;overflow-wrap:anywhere}
-.info a:hover{color:#7fbcf2}
-.copy{margin-left:auto;min-height:40px;padding:0 12px;border-radius:9px;border:1px solid #2d3d5a;background:#172131;color:#dbe5f2;font:500 13px Inter,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:6px;flex:none}
-.copy .ic{width:15px;height:15px}
-.dotg{width:9px;height:9px;border-radius:50%;background:#3ccf7a;animation:ping 2.2s infinite;margin:0 16px 0 16px;flex:none}
-form{display:grid;gap:16px;background:#172131cc;border:1px solid #2a3850;border-radius:20px;padding:clamp(20px,3vw,32px);box-shadow:0 30px 60px -30px #000}
-form h3{display:flex;align-items:center;gap:10px}
-form h3 .ic{color:#f08a4b}
-label{font-size:14px;font-weight:500;color:#c3cede;display:grid;gap:6px}
-.fld{position:relative}
-.fld .ic{position:absolute;left:14px;top:15px;width:18px;height:18px;color:#7f90aa;pointer-events:none}
-input,textarea{font:16px Inter,sans-serif;color:#eef3fa;background:#0f1622;border:1px solid #33435f;border-radius:11px;padding:13px 14px 13px 42px;width:100%;transition:border-color .2s,box-shadow .2s}
-input:focus,textarea:focus{outline:none;border-color:#4ea6ef;box-shadow:0 0 0 4px #4ea6ef33}
-textarea{min-height:140px;resize:vertical}
-.msg{font-size:14px;color:#b8c5d8;min-height:1.4em;margin:0}
-/* footer */
-footer{background:#0a0e14;color:#8394ad;font-size:14px;padding:40px max(5vw,16px) 28px}
-.fgrid{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(2,minmax(0,1fr));gap:28px;padding-bottom:28px;border-bottom:1px solid #1c2636}
-.fgrid h4{margin:0 0 10px;color:#e8eef7;font:600 15px Poppins,sans-serif}
-.fgrid ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
-.fgrid a{display:inline-flex;align-items:center;gap:8px;min-height:32px;text-decoration:none;color:#9fb0c8}
-.fgrid a:hover{color:#fff}
-.fgrid .ic{width:16px;height:16px}
-.fgrid p{margin:10px 0 0;max-width:40ch}
-.fbot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:20px}
-.totop{position:fixed;right:18px;bottom:18px;z-index:25;width:48px;height:48px;border-radius:14px;border:1px solid #2d3d5a;background:#172131e6;color:#fff;display:grid;place-items:center;cursor:pointer;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .3s,transform .3s;box-shadow:0 10px 24px -10px #000}
-.totop.show{opacity:1;transform:none;pointer-events:auto}
-/* lightbox */
-dialog{border:0;padding:0;background:transparent;max-width:min(96vw,1500px);width:100%;color:#dbe4f0}
-dialog::backdrop{background:#05080def;backdrop-filter:blur(4px)}
-dialog[open]{animation:zoomin .25s ease-out}
-@keyframes zoomin{from{opacity:0;transform:scale(.97)}}
-dialog img{display:block;width:100%;height:auto;border-radius:12px;max-height:80vh;object-fit:contain}
-.lbx-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;flex-wrap:wrap}
-.lbx-bar p{margin:0;flex:1}
-.lbx-nav{display:flex;gap:8px}
-.x{position:fixed;top:14px;right:14px;width:46px;height:46px;border-radius:50%;border:1px solid #3a4a66;background:#172131;color:#fff;cursor:pointer;display:grid;place-items:center}
-/* reveal */
-.rvon .rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease;transition-delay:var(--d,0s)}
-.rvon .rv.in{opacity:1;transform:none}
-/* responsive */
-@media(max-width:1100px){.menu a{padding:0 10px}.ver{display:none}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:960px){.menu{display:none}.burger{display:grid}.hgrid,.feat,.cols{grid-template-columns:1fr}.app{transform:none}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.flow li::after{display:none}.fgrid{grid-template-columns:1fr 1fr}.fgrid>div:first-child{grid-column:1/-1}}
-@media(max-width:600px){.band{padding-block:56px}.hero{padding-top:28px}.body{grid-template-columns:1fr}.sheet{display:flex;overflow-x:auto;border-right:0;border-bottom:1px solid #1f2a3d;scrollbar-width:none}.sheet li{flex:0 0 150px}.stats{grid-template-columns:1fr 1fr;gap:10px}.stats div{grid-template-columns:1fr;padding:14px}.stats .ic{grid-row:auto;width:38px;height:38px;padding:9px}.plans{grid-template-columns:1fr}.tl li{grid-template-columns:40px minmax(0,1fr);gap:12px}.tl .when{grid-column:2;text-align:left;padding-top:8px}.tl .dot{grid-row:1/3;grid-column:1}.tl .dot::before{left:19px}.tl .dot .ic{width:40px;height:40px;padding:9px}.tl .what{grid-column:2;padding-top:0}.flow{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ctas .btn,.acts .btn{flex:1 1 auto}.tabs2 .cnt{display:none}.scap{min-height:0}.thumb{height:160px}.fgrid{grid-template-columns:1fr}.copy span{display:none}.hero h1{font-size:clamp(36px,11vw,48px)}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.rvon .rv{opacity:1;transform:none}.app{transform:none}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f141c">
+  <meta name="color-scheme" content="dark light">
+  <script>
+    /* Theme before first paint: the visitor's choice, else the device setting. */
+    (function () {
+      var t; try { t = localStorage.getItem('cuedeck-theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') t = window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="icon" href="assets/favicon/favicon.ico" sizes="48x48">
+  <link rel="icon" href="assets/favicon/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta property="og:site_name" content="CueDeck">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://cuedeck.badua.uk/">
+  <link rel="canonical" href="https://cuedeck.badua.uk/">
+  <meta property="og:image" content="https://cuedeck.badua.uk/assets/brand/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <title>CueDeck: Worship presentation software for churches</title>
+  <meta name="description" content="CueDeck is offline worship presentation software for churches. Songs with chords, Scripture, slides, stage display, phone remote and live streaming. Free forever plan, no account, no subscription.">
+  <meta property="og:title" content="CueDeck: Worship presentation software for churches">
+  <meta property="og:description" content="Songs, Scripture, slides, stage display and streaming in one calm, offline app. Free forever for small churches.">
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="rbg-grad" gradientUnits="userSpaceOnUse" x1="-250" y1="-250" x2="250" y2="250"><stop offset="0" stop-color="#1D4ED8"/><stop offset="0.55" stop-color="#0891B2"/><stop offset="1" stop-color="#10B981"/></linearGradient><symbol id="rbg" viewBox="-256 -256 512 512"><path fill="#1E88D9" d="M231.02,-95.54 A250,250 0 1 0 219.57,119.54 H-21.08 V175.54 H82.60 A194,194 0 1 1 168.84,-95.54 Z"/><path fill="url(#rbg-grad)" d="M-140.61,95.54 V0 A95.54,95.54 0 0 1 -45.08,-95.54 V-39.54 A39.54,39.54 0 0 0 -84.61,0 V95.54 Z M-21.08,-166.37 V0 A95.54,95.54 0 1 0 74.46,-95.54 H58.92 V-39.54 H74.46 A39.54,39.54 0 1 1 34.92,0 V-166.37 Z"/></symbol></defs></svg>
-<div class="prog" id="prog"></div>
-
-<nav class="nav" id="nav" aria-label="Main">
-  <div class="in">
-    <a class="brand" href="#hero"><svg class="mark" width="38" height="38" viewBox="0 0 512 512" aria-hidden="true"><use href="#rbg"/></svg>Ruel Badua <span class="ver">IT &amp; Software</span></a>
-    <div class="menu" id="menu"></div>
-    <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><i data-ic="menu"></i></button>
-  </div>
-</nav>
-<div class="drawer" id="drawer" aria-hidden="true"><div class="panel" id="panel"></div></div>
-
-<header class="band hero" id="hero">
-  <div class="grid-bg"></div>
-  <div class="wrap">
-    <div class="hgrid">
-      <div class="rv">
-        <p class="hi"><i></i>Hello, I'm Ruel. Open to new projects</p>
-        <h1>Ruel Guieb Badua</h1>
-        <p class="role"><i data-ic="code"></i>IT Professional &amp; Software and Web Developer</p>
-        <p class="pitch">I build software for the moments that can't go wrong: live services, busy front desks, rooms full of people waiting for the next slide. Calm to operate, solid offline, easy to hand over.</p>
-        <ul class="chips" id="chips"></ul>
-        <div class="ctas">
-          <a class="btn b1" href="#work"><i data-ic="grid"></i>See my projects<i data-ic="arrow" class="mv"></i></a>
-          <a class="btn b2" href="#contact"><i data-ic="chat"></i>Start a conversation</a>
-        </div>
-      </div>
-      <div class="rv" style="--d:.15s">
-        <div class="app" aria-label="CueDeck window: real screenshots and a sample service">
-          <div class="bar"><span class="tile">C</span><b>CueDeck</b><span>Sunday Service</span><span class="live"><i></i>Live</span></div>
-          <div class="tabs2" role="tablist" aria-label="CueDeck demo">
-            <button type="button" role="tab" id="t-scr" aria-selected="true" aria-controls="p-scr" style="--c:#4ea6ef"><i data-ic="image"></i>Screens</button>
-            <button type="button" role="tab" id="t-svc" aria-selected="false" aria-controls="p-svc" style="--c:#5fd08a"><i data-ic="list"></i>Service</button>
-            <span class="cnt" id="tcnt"></span>
-          </div>
-          <div class="scr" id="p-scr" role="tabpanel" aria-labelledby="t-scr" tabindex="0">
-            <button class="shot" type="button" id="sbtn" data-i="0"><img id="simg" src="img/cuedeck-live.webp" width="1600" height="949" alt=""><span class="zm"><i data-ic="zoom"></i>Enlarge</span></button>
-            <div class="scap"><p id="stxt"></p><div class="arw"><button type="button" id="sprev" aria-label="Previous screen"><i data-ic="left"></i></button><button type="button" id="snext" aria-label="Next screen"><i data-ic="right"></i></button></div></div>
-            <div class="dots" id="sdots"></div>
-          </div>
-          <div class="body" id="p-svc" role="tabpanel" aria-labelledby="t-svc" hidden>
-            <ol class="sheet" id="sheet"></ol>
-            <div class="outs">
-              <div class="lab"><span>Audience screen</span><span id="pos"></span></div>
-              <div class="screen" id="screen"></div>
-              <div class="duo">
-                <div><div class="lab"><span>Next</span></div><div class="mini" id="next"></div></div>
-                <div><div class="lab"><span>Stage display</span></div><div class="mini stage" id="stage"></div></div>
-              </div>
-            </div>
-          </div>
-          <div class="foot"><kbd>Space</kbd> next cue <kbd>B</kbd> black <span class="clock" id="clock">00:00</span></div>
-        </div>
-        <p class="note"><i data-ic="info"></i>CueDeck, my own app. Screens shows real screenshots (click to enlarge); Service plays a sample service.</p>
-      </div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+    <symbol id="i-offline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h.01"/><path d="M8.5 16.43a5 5 0 0 1 7 0"/><path d="M5 12.86a10 10 0 0 1 5.17-2.69"/><path d="M19 12.86a10 10 0 0 0-2-1.52"/><path d="M2 8.82a15 15 0 0 1 4.18-2.64"/><path d="M22 8.82a15 15 0 0 0-11.29-3.76"/><path d="m2 2 20 20"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h.01"/><path d="M3 18h.01"/><path d="M3 6h.01"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M8 6h13"/></symbol>
+    <symbol id="i-music" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
+    <symbol id="i-slides" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h20"/><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"/><path d="m7 21 5-5 5 5"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/></symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></symbol>
+    <symbol id="i-radio" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 13 5.22 3.48a.5.5 0 0 0 .78-.42V7.87a.5.5 0 0 0-.75-.43L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4.7a.7.7 0 0 0-1.2-.5L6.41 7.59A1.4 1.4 0 0 1 5.42 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.42a1.4 1.4 0 0 1 1 .41l3.38 3.39a.7.7 0 0 0 1.2-.5z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.36 18.36a9 9 0 0 0 0-12.72"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="4" y1="21" y2="14"/><line x1="4" x2="4" y1="10" y2="3"/><line x1="12" x2="12" y1="21" y2="12"/><line x1="12" x2="12" y1="8" y2="3"/><line x1="20" x2="20" y1="21" y2="16"/><line x1="20" x2="20" y1="12" y2="3"/><line x1="2" x2="6" y1="14" y2="14"/><line x1="10" x2="14" y1="8" y2="8"/><line x1="18" x2="22" y1="16" y2="16"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.38-5.26 5.66.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></symbol>
+    <symbol id="i-windows" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.1 10.4 4v7.1H3zm0 13.8 7.4 1.1v-7H3zm8.2 1.2L21 21.5v-8.4h-9.8zm0-16.2v7.2H21V2.5z"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.53 2.3a.53.53 0 0 1 .95 0l2.31 4.68a2.12 2.12 0 0 0 1.6 1.16l5.16.76a.53.53 0 0 1 .3.9l-3.74 3.64a2.12 2.12 0 0 0-.61 1.88l.88 5.14a.53.53 0 0 1-.77.56l-4.62-2.43a2.12 2.12 0 0 0-1.97 0L6.4 21.01a.53.53 0 0 1-.77-.56l.88-5.14a2.12 2.12 0 0 0-.61-1.88L2.16 9.8a.53.53 0 0 1 .3-.91l5.16-.75a2.12 2.12 0 0 0 1.6-1.16z"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.59 2.59A2 2 0 0 0 11.17 2H4a2 2 0 0 0-2 2v7.17a2 2 0 0 0 .59 1.42l8.7 8.7a2.43 2.43 0 0 0 3.42 0l6.58-6.58a2.43 2.43 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r="1" fill="currentColor"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.94 15.5A2 2 0 0 0 8.5 14.06l-6.14-1.58a.5.5 0 0 1 0-.96L8.5 9.94A2 2 0 0 0 9.94 8.5l1.58-6.14a.5.5 0 0 1 .96 0l1.58 6.14a2 2 0 0 0 1.44 1.44l6.14 1.58a.5.5 0 0 1 0 .96l-6.14 1.58a2 2 0 0 0-1.44 1.44l-1.58 6.14a.5.5 0 0 1-.96 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/></symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></symbol>
+    <symbol id="i-crown" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.56 3.27a.5.5 0 0 1 .88 0l2.95 5.6a1 1 0 0 0 1.52.3l4.27-3.67a.5.5 0 0 1 .8.52l-2.83 10.25a1 1 0 0 1-.96.73H5.81a1 1 0 0 1-.96-.73L2.02 6.02a.5.5 0 0 1 .8-.52l4.27 3.67a1 1 0 0 0 1.52-.3z"/><path d="M5 21h14"/></symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+    <symbol id="i-qr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/><path d="M21 12v.01"/><path d="M12 21v-1"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .71-1.53l7-6a2 2 0 0 1 2.58 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4"/><path d="m21 2-9.6 9.6"/><circle cx="7.5" cy="15.5" r="5.5"/></symbol>
+    <symbol id="i-swap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></symbol>
+    <symbol id="i-buoy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/><circle cx="12" cy="12" r="4"/></symbol>
+    <symbol id="i-rocket" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98"/><path d="m15.41 6.51-6.82 3.98"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></symbol>
+    <symbol id="i-maximize" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.65-.75 1.65-1.69 0-.44-.18-.84-.44-1.13-.29-.29-.44-.65-.44-1.13a1.64 1.64 0 0 1 1.67-1.67h2c3.05 0 5.55-2.5 5.55-5.55C21.97 6.01 17.46 2 12 2z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+  </defs>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="container nav__inner">
+    <a class="nav__logo" href="index.html" aria-label="CueDeck home"><img class="logo-d" src="assets/brand/logo-horizontal-on-dark.svg" alt="CueDeck" width="133" height="34"><img class="logo-l" src="assets/brand/logo-horizontal-on-light.svg" alt="CueDeck" width="133" height="34"></a>
+    <ul class="nav__links">
+      <li><a href="features.html"><svg><use href="#i-sparkles"/></svg>Features</a></li>
+      <li><a href="index.html#stage"><svg><use href="#i-monitor"/></svg>Stage &amp; Remote</a></li>
+      <li><a href="index.html#pricing"><svg><use href="#i-tag"/></svg>Pricing</a></li>
+      <li><a href="index.html#faq"><svg><use href="#i-help"/></svg>FAQ</a></li>
+      <li><a href="download.html"><svg><use href="#i-download"/></svg>Download</a></li>
+      <li class="nav__mobile-only"><a href="index.html#pricing"><svg><use href="#i-crown"/></svg>Buy Pro or Studio</a></li>
+      <li class="nav__mobile-only"><a href="#support" data-support><svg><use href="#i-heart"/></svg>Support the project</a></li>
+    </ul>
+    <div class="nav__cta">
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme" title="Switch to light theme"><svg class="theme-toggle__sun"><use href="#i-sun"/></svg><svg class="theme-toggle__moon"><use href="#i-moon"/></svg></button>
+      <button class="btn btn--ghost btn--sm btn--icon" type="button" data-support aria-label="Support the project" title="Support the project"><svg><use href="#i-heart"/></svg></button>
+      <a class="btn btn--ghost btn--sm" href="index.html#pricing"><svg><use href="#i-crown"/></svg>Buy Pro</a>
+      <a class="btn btn--primary btn--sm nav__dl" href="download.html" aria-label="Download free"><svg><use href="#i-download"/></svg><span>Download free</span></a>
+      <button class="nav__toggle" aria-label="Menu" aria-expanded="false"><span></span></button>
     </div>
-    <div class="stats" id="stats"></div>
   </div>
 </header>
 
-<main>
-<section class="band" id="work">
-  <div class="wrap">
-    <div class="head rv">
-      <div><p class="kick"><i data-ic="grid"></i>Selected work</p><h2>Projects I've built</h2><p class="lead">Real tools, used in real rooms. Each one starts with the person at the controls.</p></div>
-    </div>
+<main id="main">
 
-    <article class="feat rv">
-      <div class="art">
-        <button class="shot" type="button" data-i="0"><img src="img/cuedeck-live.webp" width="1600" height="949" alt="CueDeck in Service mode with a countdown live on the audience screen" loading="lazy"><span class="zm"><i data-ic="zoom"></i>Enlarge</span></button>
-        <div class="plans">
-          <div class="plan" style="--c:#4ea6ef"><b><i data-ic="check"></i>Free</b>The whole service, for good</div>
-          <div class="plan" style="--c:#f08a4b"><b><i data-ic="layers"></i>Pro</b>Second screen, macros, MIDI</div>
-          <div class="plan" style="--c:#b48cf2"><b><i data-ic="video"></i>Studio</b>Streaming and PTZ cameras</div>
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="grid-bg"></div>
+    <div class="glow glow--a"></div>
+    <div class="glow glow--b"></div>
+    <div class="container">
+      <div class="hero__content">
+        <a class="hero__badge reveal" href="#pricing"><b><svg><use href="#i-sparkles"/></svg>NEW</b> 30-day free trial of every Studio feature, no sign-up</a>
+        <h1 class="reveal" data-delay="1">Every cue, <span class="grad-text">right on time.</span></h1>
+        <p class="lead reveal" data-delay="2">CueDeck is worship presentation software that runs your whole service: songs with chords, Scripture, slides, media, stage display, phone remote and live streaming. Offline, calm and ready for Sunday.</p>
+        <div class="hero__actions reveal" data-delay="3">
+          <a class="btn btn--primary" href="download.html"><svg><use href="#i-windows"/></svg>Download free for Windows</a>
+          <a class="btn btn--ghost" href="features.html">Explore features <svg><use href="#i-arrow"/></svg></a>
+        </div>
+        <div class="hero__meta reveal" data-delay="3">
+          <span><svg><use href="#i-check"/></svg>Free forever plan</span>
+          <span><svg><use href="#i-check"/></svg>No account or subscription</span>
+          <span><svg><use href="#i-check"/></svg>Works without internet</span>
         </div>
       </div>
-      <div class="txt">
-        <div class="ptop"><span class="plogo" style="--c1:#2a86dc;--c2:#1768b4"><i data-ic="present"></i></span><div><span class="status" style="--c:var(--orange)">Active development</span><h3 style="font-size:clamp(24px,2.6vw,30px);margin-top:4px">CueDeck</h3></div></div>
-        <p>Presentation software for live church services. The operator works from one run sheet of songs, scripture, slides and media; the audience screen stays clean, and the band reads chords and notes on the stage display.</p>
-        <ul class="ticks">
-          <li><i data-ic="music"></i><span>Songs with chords and transposing, scripture in every Bible format, PowerPoint and PDF import</span></li>
-          <li><i data-ic="phone"></i><span>Phone remote, stage display, background music and countdowns</span></li>
-          <li><i data-ic="shield"></i><span>Offline licensing signed with Ed25519: no accounts, no tracking, no watermark</span></li>
-          <li><i data-ic="video"></i><span>Pro and Studio add a second screen, automation, streaming and camera control</span></li>
-        </ul>
-        <ul class="tags"><li>#Electron</li><li>#Node.js</li><li>#JavaScript</li><li>#Offline-first</li></ul>
-        <div class="acts">
-          <a class="btn b1" id="cuedeck-link" href="https://cuedeck.badua.uk" target="_blank" rel="noopener"><i data-ic="globe"></i>Visit Website<i data-ic="ext" class="mv"></i></a>
-          <a class="btn b3" href="#contact"><i data-ic="play"></i>Ask for a demo</a>
+
+      <div class="hero__stage">
+        <div class="float-chip float-chip--1">
+          <span class="ic" style="background:rgba(62,207,142,.15);color:var(--ok)"><svg width="18" height="18"><use href="#i-phone"/></svg></span>
+          <span>Phone remote connected<small>Worship leader · iPhone</small></span>
+        </div>
+        <div class="float-chip float-chip--2">
+          <span class="ic" style="background:rgba(255,85,85,.15);color:var(--live)"><svg width="18" height="18"><use href="#i-radio"/></svg></span>
+          <span>Streaming to 3 destinations<small>YouTube · Facebook · SRT</small></span>
+        </div>
+        <div class="float-chip float-chip--3">
+          <span class="ic" style="background:rgba(240,138,75,.15);color:var(--cue-orange)"><svg width="18" height="18"><use href="#i-music"/></svg></span>
+          <span>Key changed to G for today<small>Chords sent to stage</small></span>
+        </div>
+
+        <!-- Product mock, styled after the CueDeck operator window -->
+        <div class="app" data-demo data-shot="operator" data-shot-title="CueDeck operator window" role="img" aria-label="The CueDeck operator window with a service order, slide thumbnails and preview and live monitors">
+          <div class="app__titlebar">
+            <div class="app__brand"><img src="assets/brand/icon.svg" alt="">CueDeck</div>
+            <div class="app__tabs">
+              <span class="app__tab is-on">Services</span>
+              <span class="app__tab">Songs</span>
+              <span class="app__tab">Bible</span>
+              <span class="app__tab">Media</span>
+              <span class="app__tab">Presentations</span>
+            </div>
+            <span class="app__spacer"></span>
+            <span class="app__pill">Stage · Tablet</span>
+            <span class="app__pill app__pill--live">LIVE</span>
+          </div>
+          <div class="app__body">
+            <aside class="app__side">
+              <div class="app__label">Sunday Service · 10:00</div>
+              <ul class="svc">
+                <li><i style="background:#8b94a9">C</i>Countdown<small>5:00</small></li>
+                <li><i style="background:#3aa0ee">T</i>Welcome<small>2:00</small></li>
+                <li class="h">Worship</li>
+                <li class="is-on is-live"><i style="background:#f08a4b">S</i>Amazing Grace<small>LIVE</small></li>
+                <li><i style="background:#f08a4b">S</i>Holy, Holy, Holy<small>G</small></li>
+                <li><i style="background:#f08a4b">S</i>Be Thou My Vision<small>D</small></li>
+                <li class="h">Word</li>
+                <li><i style="background:#3ecf8e">B</i>John 3:16-17<small>KJV</small></li>
+                <li><i style="background:#a78bfa">P</i>Sermon: Grace Found<small>24</small></li>
+                <li><i style="background:#f5a524">V</i>Announcements loop<small>1:30</small></li>
+                <li><i style="background:#3aa0ee">T</i>Benediction<small>1:00</small></li>
+              </ul>
+            </aside>
+            <div class="app__main">
+              <div class="app__mainhead"><b>Amazing Grace</b><span>Key G · Verse, Verse, Chorus, Verse</span></div>
+              <div class="slides">
+                <div class="slide"><div class="slide__img bg-1 bg-motion">Amazing grace! How sweet the sound<br>That saved a wretch like me!</div><div class="slide__cap"><b>Verse 1</b>1</div></div>
+                <div class="slide is-live"><div class="slide__img bg-1 bg-motion">I once was lost, but now am found;<br>Was blind, but now I see.</div><div class="slide__cap"><b>Verse 1</b>2</div></div>
+                <div class="slide is-preview"><div class="slide__img bg-4 bg-motion">'Twas grace that taught my heart to fear,<br>And grace my fears relieved;</div><div class="slide__cap"><b>Verse 2</b>3</div></div>
+                <div class="slide"><div class="slide__img bg-4 bg-motion">How precious did that grace appear<br>The hour I first believed.</div><div class="slide__cap"><b>Verse 2</b>4</div></div>
+                <div class="slide"><div class="slide__img bg-2 bg-motion">Through many dangers, toils and snares,<br>I have already come;</div><div class="slide__cap"><b>Verse 3</b>5</div></div>
+                <div class="slide"><div class="slide__img bg-2 bg-motion">'Tis grace hath brought me safe thus far,<br>And grace will lead me home.</div><div class="slide__cap"><b>Verse 3</b>6</div></div>
+              </div>
+              <div class="timer"><small>Service clock · on time</small><b data-countdown="1712">28:32</b></div>
+            </div>
+            <aside class="app__right">
+              <div>
+                <div class="mon__head">Preview <span class="tag">NEXT</span></div>
+                <div class="mon__screen bg-4 bg-motion" data-preview-screen><span class="mon__text" data-preview-text>'Twas grace that taught my heart to fear,<br>And grace my fears relieved;</span></div>
+              </div>
+              <div>
+                <div class="mon__head">Live <span class="tag tag--live">ON AIR</span></div>
+                <div class="mon__screen mon__screen--live bg-1 bg-motion" data-live-screen><span class="mon__text" data-live-text>I once was lost, but now am found;<br>Was blind, but now I see.</span></div>
+              </div>
+              <div class="controls">
+                <span>Black</span><span>Clear</span><span>Freeze</span><span>Logo</span>
+                <span class="go">GO LIVE ▸</span>
+              </div>
+            </aside>
+          </div>
         </div>
       </div>
-    </article>
-
-    <div id="groups"></div>
-  </div>
-</section>
-
-<section class="band alt" id="skills">
-  <div class="wrap">
-    <div class="rv">
-      <p class="kick"><i data-ic="tool"></i>Toolbox</p>
-      <h2>Technical Expertise &amp; Platforms</h2>
-      <p class="lead">From the help desk to the code editor: the tools I use to build, ship and support software.</p>
     </div>
-    <div class="tabs" role="group" aria-label="Filter skills" id="tabs"></div>
-    <ul class="grid" id="skillgrid"></ul>
-  </div>
-</section>
+  </section>
 
-<section class="band" id="about">
-  <div class="wrap">
-    <div class="cols">
-      <div class="rv">
-        <p class="kick"><i data-ic="user"></i>About me</p>
-        <h2>IT at heart, software by trade.</h2>
-        <ul class="facts">
-          <li><i data-ic="headset" style="--c:#f08a4b"></i>Years of hands-on IT support and systems work</li>
-          <li><i data-ic="monitor" style="--c:#4ea6ef"></i>Desktop, web and offline-first applications</li>
-          <li><i data-ic="spark" style="--c:#b48cf2"></i>AI-assisted, with every line still reviewed</li>
-        </ul>
-        <div class="links" id="social"></div>
+  <!-- ============ TRUST STRIP ============ -->
+  <section class="strip">
+    <div class="container strip__inner">
+      <span class="strip__item"><svg><use href="#i-offline"/></svg>Runs fully offline</span>
+      <span class="strip__item"><svg><use href="#i-shield"/></svg>No account, no tracking</span>
+      <span class="strip__item"><svg><use href="#i-globe"/></svg>14 interface languages</span>
+      <span class="strip__item"><svg><use href="#i-heart"/></svg>Free plan, forever</span>
+      <span class="strip__item"><svg><use href="#i-lock"/></svg>Your content is never locked</span>
+    </div>
+  </section>
+
+  <!-- ============ PILLARS ============ -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head center reveal">
+        <span class="eyebrow"><svg><use href="#i-sparkles"/></svg>Built for Sunday</span>
+        <h2>Everything your service needs, <span class="grad-text">nothing in the way.</span></h2>
+        <p class="lead">From the first countdown to the benediction, CueDeck keeps the volunteer at the computer calm and the room focused on worship.</p>
       </div>
-      <div class="prose rv" style="--d:.1s">
-        <p>I'm Ruel Guieb Badua, an Information Technology professional and software developer. Years of keeping systems running taught me what users actually go through, and I build with that in mind: clear screens, sensible defaults, and nothing that breaks when the Wi-Fi does.</p>
-        <p>The project I'm proudest of is CueDeck. It started with a simple question from the tech booth: why does running a service need three apps, an internet connection and a subscription? CueDeck answers with one offline app that covers songs, scripture, slides, media, the stage display and a phone remote, free for every church, with Pro and Studio for teams that stream and automate.</p>
-        <p>Building it pushed me into every layer at once: desktop architecture, multi-screen output, licensing cryptography, file formats and the small details that keep a volunteer calm on a Sunday morning. I use AI tools daily to move faster, and I still read every line before it ships.</p>
+      <div class="grid grid--3">
+        <article class="card reveal">
+          <div class="icon"><svg><use href="#i-list"/></svg></div>
+          <h3>Plan the whole service</h3>
+          <p>Songs, Scripture, slides, videos, countdowns, cameras and web pages in one order, with planned times, a service clock and overrun warnings.</p>
+        </article>
+        <article class="card reveal" data-delay="1">
+          <div class="icon icon--orange"><svg><use href="#i-zap"/></svg></div>
+          <h3>Preview first, then go live</h3>
+          <p>Clicking a slide only previews it. Go Live, Black, Clear and Freeze are one key away, so nothing reaches the screen by accident.</p>
+        </article>
+        <article class="card reveal" data-delay="2">
+          <div class="icon icon--green"><svg><use href="#i-offline"/></svg></div>
+          <h3>Reliable without internet</h3>
+          <p>Everything lives on your computer. If the Wi-Fi drops or a display is unplugged, your service carries on and the live state is kept.</p>
+        </article>
       </div>
     </div>
-    <ol class="flow" aria-label="How I work">
-      <li class="rv"><i data-ic="ear" style="--c1:#2a86dc;--c2:#1768b4"></i><b>Listen</b><h3>Sit with the operator</h3><p>Watch the real workflow, find where it hurts, and agree on what "done" means.</p></li>
-      <li class="rv" style="--d:.1s"><i data-ic="pen" style="--c1:#8b5cf6;--c2:#6d3fd1"></i><b>Sketch</b><h3>Plan the run sheet</h3><p>Screens and data first, so every feature has a clear place before code starts.</p></li>
-      <li class="rv" style="--d:.2s"><i data-ic="code" style="--c1:#1fa971;--c2:#0f7c52"></i><b>Build</b><h3>Ship small, test live</h3><p>Clean, readable code, tried on real hardware and in real rooms as it grows.</p></li>
-      <li class="rv" style="--d:.3s"><i data-ic="buoy" style="--c1:#f08a4b;--c2:#d0601f"></i><b>Support</b><h3>Stay after go-live</h3><p>Docs, updates and fixes, so the software keeps working long after hand-over.</p></li>
-    </ol>
-  </div>
-</section>
+  </section>
 
-<section class="band alt" id="timeline">
-  <div class="wrap">
-    <div class="rv">
-      <p class="kick"><i data-ic="brief"></i>Career path</p>
-      <h2>My journey so far</h2>
-    </div>
-    <ol class="tl" id="tl"></ol>
-  </div>
-</section>
+  <!-- ============ MODULE SHOWCASE ============ -->
+  <section class="section" id="modules" style="padding-top:0">
+    <div class="container">
+      <div class="section-head center reveal">
+        <span class="eyebrow"><svg><use href="#i-layers"/></svg>One app, every module</span>
+        <h2>Songs, Scripture and slides, <span class="grad-text">beautifully together.</span></h2>
+      </div>
 
-<section class="band contact" id="contact">
-  <div class="wrap cols">
-    <div class="rv">
-      <p class="kick"><i data-ic="mail"></i>Get in touch</p>
-      <h2>Have a project or a booth that needs help?</h2>
-      <p class="lead">I'm glad to talk about custom software, desktop and web apps, IT support, or setting up CueDeck for your church. Send a message and I'll reply by email.</p>
-      <ul class="info">
-        <li><i data-ic="mail" style="--c:#4ea6ef"></i><div><small>Email</small><a id="mail" href="#"></a></div><button class="copy" type="button" id="copy"><i data-ic="copy"></i><span>Copy</span></button></li>
-        <li><i data-ic="clock" style="--c:#f08a4b"></i><div><small>Response time</small><strong>Usually within a day or two</strong></div></li>
-        <li><span class="dotg"></span><div><small>Availability</small><strong>Open to new projects</strong></div></li>
-      </ul>
+      <div class="tabs reveal" role="tablist" aria-label="CueDeck modules">
+        <button class="tab" role="tab" aria-selected="true" aria-controls="p-songs" id="t-songs"><svg><use href="#i-music"/></svg>Songs</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p-bible" id="t-bible" tabindex="-1"><svg><use href="#i-book"/></svg>Scripture</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p-pres" id="t-pres" tabindex="-1"><svg><use href="#i-slides"/></svg>Presentations</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p-media" id="t-media" tabindex="-1"><svg><use href="#i-image"/></svg>Media</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p-output" id="t-output" tabindex="-1"><svg><use href="#i-monitor"/></svg>Live output</button>
+      </div>
+
+      <!-- Songs -->
+      <div class="panel is-active" role="tabpanel" id="p-songs" aria-labelledby="t-songs">
+        <div>
+          <h3>A song library that understands worship teams</h3>
+          <p>Paste lyrics and CueDeck splits them into sections and slides for you. Arrange, transpose and send chords to the band, without touching what is live.</p>
+          <ul class="checks">
+            <li>Song Studio: sections, arrangements, a second language, notes</li>
+            <li>Inline [G] chords, transposing, Nashville numbers and capo</li>
+            <li>A key for today's service only, chords on the stage display</li>
+            <li>Import OpenLyrics, SongSelect, ProPresenter .pro6/.pro and plain text</li>
+            <li>CCLI numbers, usage history, reports and credit lines</li>
+          </ul>
+        </div>
+        <div class="panel__visual" data-tilt>
+          <div class="mock" data-shot="songs" data-shot-title="Song Studio and chords">
+            <div class="mock__bar"><i></i><i></i><i></i><span>Song Studio · Be Thou My Vision</span></div>
+            <div class="mock__body" style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+              <div class="lyric">
+                <div class="lyric__sec"><b style="background:#3aa0ee">V1</b><span>Be Thou my vision, O Lord of my heart</span></div>
+                <div class="lyric__sec"><b style="background:#3aa0ee">V2</b><span>Be Thou my wisdom, and Thou my true word</span></div>
+                <div class="lyric__sec"><b style="background:#f08a4b">V3</b><span>Riches I heed not, nor man's empty praise</span></div>
+                <div class="lyric__sec"><b style="background:#3ecf8e">V4</b><span>High King of heaven, my victory won</span></div>
+                <div class="kbd-row"><span class="kbd">Key D → E</span><span class="kbd">Capo 2</span><span class="kbd">1-4-5</span></div>
+              </div>
+              <div style="background:#000;border-radius:10px;padding:14px;display:grid;gap:12px;align-content:start">
+                <div class="stage__lbl">Stage · chords</div>
+                <div class="chord-line"><em>E&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;B/D#&nbsp;&nbsp;C#m</em>Be Thou my vision,</div>
+                <div class="chord-line"><em>A&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;B</em>O Lord of my heart;</div>
+                <div class="chord-line"><em>E&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;A&nbsp;&nbsp;&nbsp;E</em>Naught be all else to me,</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scripture -->
+      <div class="panel" role="tabpanel" id="p-bible" aria-labelledby="t-bible" hidden>
+        <div>
+          <h3>Scripture in seconds, in any translation</h3>
+          <p>Type a reference and it is ready. Show verse ranges, combine verses on one slide, or put two translations side by side for bilingual congregations.</p>
+          <ul class="checks">
+            <li>Fast reference search, ranges and multi-verse selection</li>
+            <li>Two translations side by side</li>
+            <li>Zefania, OSIS, OpenSong, Beblia, USFX, USFM and native formats</li>
+            <li>Download catalogue to add Bibles in a few clicks</li>
+            <li>Scripture styles that match your songs</li>
+          </ul>
+        </div>
+        <div class="panel__visual" data-tilt>
+          <div class="mock" data-shot="scripture" data-shot-title="Scripture">
+            <div class="mock__bar"><i></i><i></i><i></i><span>Bible · John 3</span></div>
+            <div class="mock__body split">
+              <div class="verse-list">
+                <div class="verse"><sup>15</sup>That whosoever believeth in him should not perish…</div>
+                <div class="verse is-on"><sup>16</sup>For God so loved the world, that he gave his only begotten Son…</div>
+                <div class="verse is-on"><sup>17</sup>For God sent not his Son into the world to condemn the world…</div>
+                <div class="verse"><sup>18</sup>He that believeth on him is not condemned…</div>
+              </div>
+              <div class="mock__screen bg-3 bg-motion" style="font-size:13px">For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.<small>John 3:16 · KJV</small></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Presentations -->
+      <div class="panel" role="tabpanel" id="p-pres" aria-labelledby="t-pres" hidden>
+        <div>
+          <h3>Design slides, or bring your PowerPoint</h3>
+          <p>A full slide designer with layers, shapes, images, video, cameras and web content. Or import PowerPoint with high fidelity, including Morph, fonts and pictures.</p>
+          <ul class="checks">
+            <li>Text boxes, shapes, images, video, web pages and live cameras</li>
+            <li>IN/OUT text animations, 10 text directions, vertical and angled text</li>
+            <li>PowerPoint (.pptx), PDF and photo import</li>
+            <li>Per-slide transitions, presenter notes and background music</li>
+            <li>Built-in templates for sermons, announcements and events</li>
+          </ul>
+        </div>
+        <div class="panel__visual" data-tilt>
+          <div class="mock" data-shot="presentations" data-shot-title="Slide designer">
+            <div class="mock__bar"><i></i><i></i><i></i><span>Slide Designer · Sermon: Grace Found</span></div>
+            <div class="mock__body" style="display:grid;grid-template-columns:90px 1fr;gap:12px">
+              <div style="display:grid;gap:8px;align-content:start">
+                <div class="bg-2" style="aspect-ratio:16/9;border-radius:6px;border:2px solid #1e88d9"></div>
+                <div class="bg-5" style="aspect-ratio:16/9;border-radius:6px"></div>
+                <div class="bg-6" style="aspect-ratio:16/9;border-radius:6px"></div>
+                <div class="bg-1" style="aspect-ratio:16/9;border-radius:6px"></div>
+              </div>
+              <div class="mock__screen bg-2 bg-motion" style="position:relative;font-size:22px;font-family:var(--font-display)">
+                <span style="outline:1.5px dashed #3aa0ee;outline-offset:8px;border-radius:2px">Grace Found<small style="font-family:var(--font-body)">Ephesians 2:8-9</small></span>
+                <span style="position:absolute;right:12px;bottom:10px;font-size:10px;background:rgba(0,0,0,.5);padding:3px 8px;border-radius:5px;font-family:var(--font-body)">Animation · Rise in</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Media -->
+      <div class="panel" role="tabpanel" id="p-media" aria-labelledby="t-media" hidden>
+        <div>
+          <h3>Motion loops and media, ready to play</h3>
+          <p>Over 40 built-in motion backgrounds you can recolour, plus your images, videos and audio, organised in one fast library.</p>
+          <ul class="checks">
+            <li>40+ built-in motion loops with a motion-loop editor</li>
+            <li>Video conversion on import and video markers</li>
+            <li>Stock photos and videos from Pexels, inside the app</li>
+            <li>Background music playlists with ducking under video</li>
+            <li>Files still in use are never erased</li>
+          </ul>
+        </div>
+        <div class="panel__visual" data-tilt>
+          <div class="mock" data-shot="media" data-shot-title="Media library and motion loops">
+            <div class="mock__bar"><i></i><i></i><i></i><span>Media · Motion loops</span></div>
+            <div class="mock__body">
+              <div class="media-grid">
+                <div class="bg-1 bg-motion"><span>Cue Glow</span></div>
+                <div class="bg-2 bg-motion"><span>Dawn</span></div>
+                <div class="bg-3 bg-motion"><span>Aurora</span></div>
+                <div class="bg-4 bg-motion"><span>Tide</span></div>
+                <div class="bg-5 bg-motion"><span>Ember</span></div>
+                <div class="bg-6 bg-motion"><span>Slate</span></div>
+                <div class="bg-4 bg-motion" style="filter:hue-rotate(60deg)"><span>Violet</span></div>
+                <div class="bg-1 bg-motion" style="filter:hue-rotate(-40deg)"><span>Lagoon</span></div>
+              </div>
+              <div class="kbd-row"><span class="kbd">Images</span><span class="kbd">Videos</span><span class="kbd">Audio</span><span class="kbd" style="border-color:#1e88d9;color:#fff">Motion</span><span class="kbd">Pexels</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Output -->
+      <div class="panel" role="tabpanel" id="p-output" aria-labelledby="t-output" hidden>
+        <div>
+          <h3>Any screen, any shape, total control</h3>
+          <p>Audience screens, stage display, LED walls and shaped screens, with output mapping, edge blending and fill and key for your video switcher.</p>
+          <ul class="checks">
+            <li>Preview and Live monitors, Black, Clear, Freeze and live zoom</li>
+            <li>Transitions, rehearsal mode, auto-advance and aspect ratio</li>
+            <li>LED walls, output mapping, edge blending, fill and key</li>
+            <li>Logo watermark, announcement loops, messages, lower thirds</li>
+            <li>12 countdown designs, also usable as service items</li>
+          </ul>
+        </div>
+        <div class="panel__visual" data-tilt>
+          <div class="mock" data-shot="output" data-shot-title="Screens and output mapping">
+            <div class="mock__bar"><i></i><i></i><i></i><span>Screens · Output mapping</span></div>
+            <div class="mock__body" style="display:grid;gap:12px">
+              <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">
+                <div class="mock__screen bg-1 bg-motion" style="padding:8px;font-size:9px;clip-path:polygon(0 0,100% 6%,100% 94%,0 100%)">Audience · Left</div>
+                <div class="mock__screen bg-1 bg-motion" style="padding:8px;font-size:9px">Audience · Centre</div>
+                <div class="mock__screen bg-1 bg-motion" style="padding:8px;font-size:9px;clip-path:polygon(0 6%,100% 0,100% 100%,0 94%)">Audience · Right</div>
+              </div>
+              <div class="kbd-row" style="margin:0"><span class="kbd kbd--live">GO LIVE</span><span class="kbd">Black (B)</span><span class="kbd">Clear text (F1)</span><span class="kbd">Freeze</span><span class="kbd">Zoom 120%</span><span class="kbd">Edge blend</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
-    <form id="form" class="rv" style="--d:.1s" novalidate>
-      <h3><i data-ic="send"></i>Send a message</h3>
-      <label for="f-name">Name<span class="fld"><i data-ic="user"></i><input id="f-name" name="name" autocomplete="name" required></span></label>
-      <label for="f-email">Email<span class="fld"><i data-ic="mail"></i><input id="f-email" name="email" type="email" autocomplete="email" required></span></label>
-      <label for="f-msg">Message<span class="fld"><i data-ic="chat"></i><textarea id="f-msg" name="message" required></textarea></span></label>
-      <button class="btn b1" type="submit"><i data-ic="send"></i>Write the email</button>
-      <p class="msg" id="msg" role="status"></p>
-    </form>
-  </div>
-</section>
+  </section>
+
+  <!-- ============ STAGE & REMOTE ============ -->
+  <section class="section band" id="stage">
+    <div class="container">
+      <div class="row">
+        <div class="reveal">
+          <span class="eyebrow"><svg><use href="#i-monitor"/></svg>Stage display &amp; remote</span>
+          <h2>Keep the whole team <span class="grad-text">on the same cue.</span></h2>
+          <p class="lead">Give the worship leader lyrics, chords, the next slide and the clock. Let the pastor advance slides from a phone. Send a quiet message to the stage when the sermon is running long.</p>
+          <ul class="checks">
+            <li>Stage layouts you design: current, next, chords, notes, clock, timers</li>
+            <li>Sermon notes paged on the stage display, and printable</li>
+            <li>Phone remote for slides, Bible, video and chat, with a QR code to join</li>
+            <li>Stage tablets, remote users with roles and their own codes</li>
+            <li>MIDI, macros, looks, hotkeys and scheduled actions</li>
+          </ul>
+        </div>
+        <div class="row__visual row__visual--stage reveal" data-delay="1">
+          <div class="stage" data-shot="stage" data-shot-title="Stage display" role="img" aria-label="Stage display showing the current lyric with chords, next slide, a clock and a message">
+            <div class="stage__box stage__now">
+              <div class="stage__lbl">Now · Verse 1</div>
+              <em>G&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;G7&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;C&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;G</em>
+              Amazing grace! How sweet the sound
+              <em style="margin-top:6px">G&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;D</em>
+              That saved a wretch like me!
+            </div>
+            <div class="stage__box">
+              <div class="stage__lbl">Sermon ends in</div>
+              <div class="stage__clock" data-countdown="74">1:14</div>
+            </div>
+            <div class="stage__box stage__next">
+              <div class="stage__lbl">Next</div>
+              I once was lost, but now am found…
+            </div>
+            <div class="stage__box stage__msg">✉ From the booth: Please invite everyone to the fellowship lunch.</div>
+          </div>
+          <div class="phone" aria-hidden="true">
+            <div class="phone__screen" data-shot="remote" data-shot-title="Phone remote">
+              <div class="phone__slide bg-1 bg-motion">I once was lost, but now am found</div>
+              <div class="phone__btns"><span>‹ Prev</span><span>Next ›</span></div>
+              <div class="phone__qr"><i></i>Join with QR · PIN</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Streaming -->
+      <div class="row row--flip" id="streaming">
+        <div class="reveal">
+          <span class="eyebrow"><svg><use href="#i-radio"/></svg>CueDeck Studio</span>
+          <h2>Go live online, <span class="grad-text">straight from CueDeck.</span></h2>
+          <p class="lead">A built-in encoder streams your service to several destinations at once, with your slides over the camera. No extra software, no tangle of cables.</p>
+          <ul class="checks">
+            <li>RTMP/RTMPS, YouTube and SRT, several destinations at once</li>
+            <li>Reconnecting senders and congestion handling</li>
+            <li>Scheduled streams and viewer chat in the app</li>
+            <li>Cameras, green screen, PTZ (USB and VISCA over IP), phone cameras</li>
+            <li>Lyrics and lower thirds over the camera</li>
+          </ul>
+        </div>
+        <div class="row__visual reveal" data-delay="1">
+          <div class="stream" data-shot="streaming" data-shot-title="Built-in streaming" role="img" aria-label="A live stream preview with a lower third and three stream destinations">
+            <div class="stream__view">
+              <div class="stream__person"></div>
+              <span class="stream__badge">● LIVE 00:42:17</span>
+              <span class="stream__viewers">👁 1,284 watching</span>
+              <div class="lower-third"><b>Pastor Daniel Reyes</b><span>Grace Found · Ephesians 2</span></div>
+            </div>
+            <div class="stream__dest">
+              <div><b>YouTube</b><small>● 6.0 Mbps · healthy</small></div>
+              <div><b>Facebook</b><small>● 4.5 Mbps · healthy</small></div>
+              <div><b>SRT · Campus 2</b><small>● 8.0 Mbps · healthy</small></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STATS ============ -->
+  <section class="section--tight">
+    <div class="container">
+      <div class="stats reveal">
+        <div class="stat"><span class="stat__icon"><svg><use href="#i-image"/></svg></span><b class="grad-text" data-count="40" data-suffix="+">40+</b><span>built-in motion loops</span></div>
+        <div class="stat"><span class="stat__icon"><svg><use href="#i-clock"/></svg></span><b class="grad-text" data-count="12" data-suffix="">12</b><span>countdown designs</span></div>
+        <div class="stat"><span class="stat__icon"><svg><use href="#i-globe"/></svg></span><b class="grad-text" data-count="14" data-suffix="">14</b><span>interface languages</span></div>
+        <div class="stat"><span class="stat__icon"><svg><use href="#i-book"/></svg></span><b class="grad-text" data-count="7" data-suffix="">7</b><span>Bible formats supported</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ IMPORTS ============ -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head center reveal">
+        <span class="eyebrow"><svg><use href="#i-swap"/></svg>Switching is easy</span>
+        <h2>Bring what you already have.</h2>
+        <p class="lead">Move your songs, slides and Bibles over in minutes. CueDeck reads the formats churches actually use.</p>
+      </div>
+    </div>
+    <div class="marquee" aria-label="Supported import formats">
+      <div class="marquee__track">
+        <span class="chip"><i style="background:#d24726"></i>PowerPoint <small>.pptx</small></span>
+        <span class="chip"><i style="background:#f08a4b"></i>ProPresenter <small>.pro6 / .pro</small></span>
+        <span class="chip"><i style="background:#3aa0ee"></i>OpenLyrics <small>.xml</small></span>
+        <span class="chip"><i style="background:#3ecf8e"></i>SongSelect <small>.usr / .txt</small></span>
+        <span class="chip"><i style="background:#e5484d"></i>PDF</span>
+        <span class="chip"><i style="background:#a78bfa"></i>Plain text lyrics</span>
+        <span class="chip"><i style="background:#1e88d9"></i>CueDeck files</span>
+        <span class="chip"><i style="background:#d24726"></i>PowerPoint <small>.pptx</small></span>
+        <span class="chip"><i style="background:#f08a4b"></i>ProPresenter <small>.pro6 / .pro</small></span>
+        <span class="chip"><i style="background:#3aa0ee"></i>OpenLyrics <small>.xml</small></span>
+        <span class="chip"><i style="background:#3ecf8e"></i>SongSelect <small>.usr / .txt</small></span>
+        <span class="chip"><i style="background:#e5484d"></i>PDF</span>
+        <span class="chip"><i style="background:#a78bfa"></i>Plain text lyrics</span>
+        <span class="chip"><i style="background:#1e88d9"></i>CueDeck files</span>
+      </div>
+    </div>
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span class="chip"><i style="background:#3ecf8e"></i>Zefania <small>Bible</small></span>
+        <span class="chip"><i style="background:#3aa0ee"></i>OSIS <small>Bible</small></span>
+        <span class="chip"><i style="background:#f08a4b"></i>OpenSong <small>Bible</small></span>
+        <span class="chip"><i style="background:#a78bfa"></i>Beblia <small>Bible</small></span>
+        <span class="chip"><i style="background:#f5a524"></i>USFX <small>Bible</small></span>
+        <span class="chip"><i style="background:#1e88d9"></i>USFM <small>Bible</small></span>
+        <span class="chip"><i style="background:#8b94a9"></i>Photos &amp; images</span>
+        <span class="chip"><i style="background:#3ecf8e"></i>Zefania <small>Bible</small></span>
+        <span class="chip"><i style="background:#3aa0ee"></i>OSIS <small>Bible</small></span>
+        <span class="chip"><i style="background:#f08a4b"></i>OpenSong <small>Bible</small></span>
+        <span class="chip"><i style="background:#a78bfa"></i>Beblia <small>Bible</small></span>
+        <span class="chip"><i style="background:#f5a524"></i>USFX <small>Bible</small></span>
+        <span class="chip"><i style="background:#1e88d9"></i>USFM <small>Bible</small></span>
+        <span class="chip"><i style="background:#8b94a9"></i>Photos &amp; images</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PRICING ============ -->
+  <section class="section" id="pricing">
+    <div class="container">
+      <div class="section-head center reveal">
+        <span class="eyebrow"><svg><use href="#i-tag"/></svg>Simple, honest pricing</span>
+        <h2>Pay once. <span class="grad-text">Keep it for good.</span></h2>
+        <p class="lead">A small church can run a complete service on Free, forever. Pro and Studio are one-time purchases that cover every update of the major version.</p>
+      </div>
+
+      <div class="pricing">
+        <div class="plan reveal">
+          <div class="plan__name"><svg><use href="#i-heart"/></svg>Free</div>
+          <div class="plan__desc">Everything to run a full Sunday service.</div>
+          <div class="plan__price"><b>$0</b></div>
+          <div class="plan__note">Forever. No account needed.</div>
+          <ul class="checks">
+            <li>Unlimited services, songs and presentations</li>
+            <li>Chords, transposing, all song imports, CCLI reports</li>
+            <li>Every Bible format and the download catalogue</li>
+            <li>Stage display, layouts, tablets and phone remote</li>
+            <li>One audience screen, transitions, live zoom</li>
+            <li>Background music, ducking, 3 countdown designs</li>
+            <li>Backup, restore and automatic updates</li>
+          </ul>
+          <a class="btn btn--ghost btn--block" href="download.html"><svg><use href="#i-download"/></svg>Download free</a>
+        </div>
+
+        <div class="plan plan--featured reveal" data-delay="1">
+          <span class="plan__ribbon"><svg><use href="#i-star"/></svg>Most popular · Save $5</span>
+          <div class="plan__name"><svg><use href="#i-crown"/></svg>Pro</div>
+          <div class="plan__desc">Production scale and automation for growing teams.</div>
+          <div class="plan__price"><b>$20</b><s>$25</s></div>
+          <div class="plan__note">One-time · one computer · all 1.x updates</div>
+          <ul class="checks">
+            <li class="plus">Everything in Free, plus:</li>
+            <li>Second audience screen</li>
+            <li>All countdown designs</li>
+            <li>Stock photos and videos, motion-loop editor</li>
+            <li>Macros, looks, MIDI and scheduled actions</li>
+            <li>Remote users with their own codes and roles</li>
+          </ul>
+          <a class="btn btn--primary btn--block" href="#" data-mail="Order CueDeck Pro licence" data-body="Hello Ruel,\n\nI would like to order CueDeck Pro ($20, discounted from $25), a one-time licence for one computer.\n\nLicensed to: (church or your name)\n\nRequest code:\n(copy the request code from Settings › Application › Licence and paste it here)\n\nPlease send me the payment details. Thank you!"><svg><use href="#i-cart"/></svg>Buy Pro</a>
+        </div>
+
+        <div class="plan reveal" data-delay="2">
+          <span class="plan__ribbon" style="background:var(--grad);color:#fff">Save $5</span>
+          <div class="plan__name"><svg><use href="#i-radio"/></svg>Studio</div>
+          <div class="plan__desc">Broadcast tools for churches that stream.</div>
+          <div class="plan__price"><b>$25</b><s>$30</s></div>
+          <div class="plan__note">One-time · one computer · all 1.x updates</div>
+          <ul class="checks">
+            <li class="plus">Everything in Pro, plus:</li>
+            <li>Built-in streaming to several destinations</li>
+            <li>SRT, scheduled streams and viewer chat</li>
+            <li>Slides and lower thirds over the camera</li>
+            <li>PTZ camera control (USB and VISCA over IP)</li>
+          </ul>
+          <a class="btn btn--orange btn--block" href="#" data-mail="Order CueDeck Studio licence" data-body="Hello Ruel,\n\nI would like to order CueDeck Studio ($25, discounted from $30), a one-time licence for one computer.\n\nLicensed to: (church or your name)\n\nRequest code:\n(copy the request code from Settings › Application › Licence and paste it here)\n\nPlease send me the payment details. Thank you!"><svg><use href="#i-cart"/></svg>Buy Studio</a>
+        </div>
+      </div>
+      <p class="pricing__foot reveal">Prices in US dollars. Try every Studio feature free for 30 days, no card and no sign-up. <a href="features.html#compare" style="color:var(--sky)">Compare plans in detail →</a></p>
+    </div>
+  </section>
+
+  <!-- ============ PROMISE ============ -->
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="promise reveal">
+        <span class="eyebrow"><svg><use href="#i-shield"/></svg>Our promise to your church</span>
+        <h2 style="max-width:720px">Your content is yours. <span class="grad-text">Your service is never interrupted.</span></h2>
+        <div class="promise__grid">
+          <div><span class="promise__ic"><svg><use href="#i-lock"/></svg></span><b>Nothing is ever locked</b><span>Songs, slides and services are never hidden or deleted, on any plan, even after a trial ends.</span></div>
+          <div><span class="promise__ic"><svg><use href="#i-monitor"/></svg></span><b>No watermark, ever</b><span>The audience screen stays clean on Free. A running stream or screen is never stopped by a licence check.</span></div>
+          <div><span class="promise__ic"><svg><use href="#i-offline"/></svg></span><b>No phone-home</b><span>No account, no usage tracking. Licences activate offline with a simple request code.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="section" id="faq" style="padding-top:0">
+    <div class="container">
+      <div class="section-head center reveal">
+        <span class="eyebrow"><svg><use href="#i-help"/></svg>FAQ</span>
+        <h2>Questions, answered.</h2>
+      </div>
+      <div class="faq reveal">
+        <details open>
+          <summary><svg class="faq__q"><use href="#i-help"/></svg><span>Is CueDeck really free?</span></summary>
+          <p>Yes. The Free plan runs a complete service forever: unlimited songs, services, Scripture, presentations, stage display and the phone remote. Pro and Studio add production scale, automation and broadcast tools.</p>
+        </details>
+        <details>
+          <summary><svg class="faq__q"><use href="#i-help"/></svg><span>Does it need an internet connection?</span></summary>
+          <p>No. CueDeck is built to work offline. Everything is stored on your computer. You only need internet for optional things like automatic updates, stock media, Bible downloads and streaming.</p>
+        </details>
+        <details>
+          <summary><svg class="faq__q"><use href="#i-help"/></svg><span>Which computers does it run on?</span></summary>
+          <p>CueDeck is a desktop app for Windows (64-bit). Connect a projector, TV or LED processor as a second display for the audience screen.</p>
+        </details>
+        <details>
+          <summary><svg class="faq__q"><use href="#i-help"/></svg><span>How does the free trial work?</span></summary>
+          <p>On first run you get 30 days of every Studio feature, with no card and no sign-up. When it ends, CueDeck simply carries on as Free. Nothing you made is lost.</p>
+        </details>
+        <details>
+          <summary><svg class="faq__q"><use href="#i-help"/></svg><span>How do I buy and activate a licence?</span></summary>
+          <p>In CueDeck, open Settings › Application › Licence, type your church name and copy the request code. Send it with your order by e-mail. You will receive a licence to paste into the same card, and it activates without internet. <a href="download.html#activate" style="color:var(--sky)">See the steps</a>.</p>
+        </details>
+        <details>
+          <summary><svg class="faq__q"><use href="#i-help"/></svg><span>Can I move my licence to a new computer?</span></summary>
+          <p>Yes. Choose "Remove from this computer" to get a release code, send it in, and you will receive a licence for the new computer's request code.</p>
+        </details>
+        <details>
+          <summary><svg class="faq__q"><use href="#i-help"/></svg><span>Can I import from ProPresenter, PowerPoint or SongSelect?</span></summary>
+          <p>Yes. CueDeck imports ProPresenter .pro6/.pro songs, PowerPoint (.pptx) with high fidelity, PDF, OpenLyrics, SongSelect files and plain text, and checks for duplicates before saving anything.</p>
+        </details>
+        <details>
+          <summary><svg class="faq__q"><use href="#i-help"/></svg><span>What does a licence cover?</span></summary>
+          <p>Pro and Studio are one-time purchases per major version for one computer. A CueDeck 1 licence covers every 1.x update for good. More seats can be issued on request.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SUPPORT ============ -->
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="support-band reveal">
+        <span class="icon icon--orange"><svg><use href="#i-gift"/></svg></span>
+        <div>
+          <h3>Love CueDeck? Help keep it growing.</h3>
+          <p>Send a gift with GCash or any InstaPay bank app, or get in touch for other ways to help.</p>
+        </div>
+        <button class="btn btn--orange" type="button" data-support><svg><use href="#i-heart"/></svg>Support the project</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CTA ============ -->
+  <section class="section cta">
+    <div class="glow"></div>
+    <div class="container">
+      <img class="cta__mark" src="assets/brand/icon.svg" alt="" width="112" height="112">
+      <h2 class="reveal">Ready for Sunday?</h2>
+      <p class="lead reveal" data-delay="1">Download CueDeck free and have your first service ready in minutes.</p>
+      <div class="hero__actions reveal" data-delay="2">
+        <a class="btn btn--primary" href="download.html"><svg><use href="#i-windows"/></svg>Download for Windows</a>
+        <a class="btn btn--ghost" href="#pricing"><svg><use href="#i-tag"/></svg>See pricing</a>
+      </div>
+    </div>
+  </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <div class="fgrid">
-      <div><a class="brand" href="#hero" style="color:#fff"><svg class="mark" width="42" height="42" viewBox="0 0 512 512" aria-hidden="true"><use href="#rbg"/></svg>Ruel Guieb Badua</a><p>IT professional and software and web developer. Builder of CueDeck.</p></div>
-      <div><h4>Explore</h4><ul id="flinks"></ul></div>
-      <div><h4>Projects</h4><ul id="fproj"></ul></div>
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <img class="logo-d" src="assets/brand/logo-horizontal-on-dark.svg" alt="CueDeck" width="140" height="36"><img class="logo-l" src="assets/brand/logo-horizontal-on-light.svg" alt="CueDeck" width="140" height="36">
+        <p>Offline worship presentation for churches. Songs, Scripture, slides, stage display and streaming, in one calm app built for Sunday.</p>
+      </div>
+      <div>
+        <h4><svg><use href="#i-layers"/></svg>Product</h4>
+        <ul>
+          <li><a href="features.html"><svg><use href="#i-sparkles"/></svg>Features</a></li>
+          <li><a href="index.html#pricing"><svg><use href="#i-tag"/></svg>Pricing</a></li>
+          <li><a href="download.html"><svg><use href="#i-download"/></svg>Download</a></li>
+          <li><a href="#" data-releases><svg><use href="#i-file"/></svg>Release notes</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4><svg><use href="#i-sparkles"/></svg>Explore</h4>
+        <ul>
+          <li><a href="features.html#songs"><svg><use href="#i-music"/></svg>Songs &amp; chords</a></li>
+          <li><a href="features.html#scripture"><svg><use href="#i-book"/></svg>Scripture</a></li>
+          <li><a href="features.html#output"><svg><use href="#i-monitor"/></svg>Live output</a></li>
+          <li><a href="features.html#streaming"><svg><use href="#i-radio"/></svg>Streaming</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4><svg><use href="#i-buoy"/></svg>Support</h4>
+        <ul>
+          <li><a href="index.html#faq"><svg><use href="#i-help"/></svg>FAQ</a></li>
+          <li><a href="download.html#activate"><svg><use href="#i-key"/></svg>Activate a licence</a></li>
+          <li><a href="#" data-mail="CueDeck support"><svg><use href="#i-buoy"/></svg>Contact support</a></li>
+          <li><a href="#support" data-support><svg><use href="#i-heart"/></svg>Support the project</a></li>
+        </ul>
+      </div>
     </div>
-    <div class="fbot"><span>© <span id="yr"></span> Ruel Guieb Badua. All rights reserved.</span><span>Built with care, offline-first.</span></div>
+    <div class="footer__bottom">
+      <span>&copy; <span data-year>2026</span> CueDeck. Developed by Ruel Badua.</span>
+      <span>Made for churches everywhere. Soli Deo gloria.</span>
+    </div>
   </div>
 </footer>
-<button class="totop" id="totop" type="button" aria-label="Back to top"><i data-ic="up"></i></button>
 
-<dialog id="zoom" aria-label="Screenshot"><button type="button" class="x" id="zclose" aria-label="Close"><i data-ic="x"></i></button><img id="zimg" alt=""><div class="lbx-bar"><p id="zcap"></p><div class="lbx-nav"><button type="button" id="zprev" aria-label="Previous screenshot"><i data-ic="left"></i></button><button type="button" id="znext" aria-label="Next screenshot"><i data-ic="right"></i></button></div></div></dialog>
+<dialog class="modal" id="support-dialog" aria-labelledby="support-title">
+  <div class="modal__card">
+    <button class="modal__close" type="button" data-close aria-label="Close"><svg><use href="#i-x"/></svg></button>
+    <div class="modal__head">
+      <span class="icon icon--orange"><svg><use href="#i-heart"/></svg></span>
+      <div>
+        <h2 id="support-title">Support CueDeck</h2>
+        <p>CueDeck is made with care for churches. A gift of any size helps keep it free for small churches and growing for everyone.</p>
+      </div>
+    </div>
+    <div class="modal__grid">
+      <div class="support-qr">
+        <div class="support-qr__frame"><img src="assets/support/instapay-qr.png" alt="GCash and InstaPay QR code for gifts to CueDeck" width="720" height="720" loading="lazy"></div>
+        <b><svg><use href="#i-qr"/></svg>Scan with GCash</b>
+        <span>or any InstaPay bank app. Transfer fees may apply.</span>
+        <a class="btn btn--ghost btn--sm" href="assets/support/instapay-qr.png" download="CueDeck-GCash-QR.png"><svg><use href="#i-download"/></svg>Save QR code</a>
+      </div>
+      <div class="support-alt">
+        <h3><svg><use href="#i-gift"/></svg>Other ways to help</h3>
+        <a class="support-opt" href="#" data-mail="Support CueDeck" data-body="Hello Ruel,\n\nI would like to support CueDeck.\n\nName / church:\nAmount:\nPreferred way to send (PayPal, bank, other):\n\nThank you!">
+          <span class="icon"><svg><use href="#i-mail"/></svg></span>
+          <span><b>Send an e-mail</b><small>Ask about PayPal, bank transfer or other ways</small></span>
+          <svg class="support-opt__go"><use href="#i-arrow"/></svg>
+        </a>
+        <button class="support-opt" type="button" data-copy-email>
+          <span class="icon"><svg><use href="#i-copy"/></svg></span>
+          <span><b>Copy e-mail address</b><small data-email-text>Use it in any mail app</small></span>
+          <svg class="support-opt__go"><use href="#i-arrow"/></svg>
+        </button>
+        <button class="support-opt" type="button" data-share>
+          <span class="icon icon--green"><svg><use href="#i-share"/></svg></span>
+          <span><b>Share CueDeck</b><small>Tell another church about it</small></span>
+          <svg class="support-opt__go"><use href="#i-arrow"/></svg>
+        </button>
+        <a class="support-opt" href="index.html#pricing" data-close>
+          <span class="icon icon--orange"><svg><use href="#i-crown"/></svg></span>
+          <span><b>Buy Pro or Studio</b><small>One-time licence, every 1.x update</small></span>
+          <svg class="support-opt__go"><use href="#i-arrow"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</dialog>
 
-<script src="js/logos.js"></script>
-<script>
-{
-/* ===== EDIT YOUR CONTENT HERE ===== */
-const CONFIG = {
-  email: 'itpro.bhadz@gmail.com',        // your public email address
-  social: [                              // leave url '' to hide a link
-    ['GitHub', '', 'github'], ['LinkedIn', '', 'linkedin'], ['Facebook', '', 'facebook']
-  ],
-  cuedeckUrl: 'https://cuedeck.badua.uk'
-}
-// Project groups. Each project: [status, statusColour, title, description, tags, websiteUrl, icon, thumbnailKind]
-// When websiteUrl is '' the button says "Request a demo" and opens the contact form.
-const GROUPS = [
-  ['Products', 'rocket', [
-    ['Active development', 'orange', 'RGB Digital Signage', 'Digital signage for screens around a building: announcements, media and messages managed from one place and shown on every display.', ['Web', 'Displays', 'Scheduling'], '', 'tv', 'sign'],
-    ['Active development', 'orange', 'WorkHub', 'One internal portal for IT access requests, inventory and HR requisitions: staff submit, approvers act, and IT keeps track of every asset.', ['Web app', 'IT access', 'Inventory', 'HR'], '', 'clipboard', 'hub']
-  ]],
-  ['Inside the CueDeck platform', 'layers', [
-    ['Built', 'blue', 'CueDeck Licence Tool', 'The issuing side of CueDeck licensing: issue, release, verify and list licences from the command line, with a seat ledger. Licences are signed with Ed25519 and checked by the app fully offline.', ['Node.js', 'Ed25519', 'CLI'], 'https://cuedeck.badua.uk', 'key', 'lic'],
-    ['Built', 'blue', 'CueDeck Phone Remote', 'Any phone on the church Wi-Fi becomes a remote: next and previous cue, black screen and the run sheet in hand, protected with a PIN. Pro adds users with their own codes and roles.', ['JavaScript', 'WebSocket', 'Mobile'], 'https://cuedeck.badua.uk', 'phone', 'remote'],
-    ['Next', 'orange', 'CueDeck Online Shop', 'A store that issues CueDeck licences automatically and lets churches move a seat to a new computer themselves. The app side is already built and stays the same.', ['Payments', 'Licensing', 'Web'], 'https://cuedeck.badua.uk', 'cart', 'shop']
-  ]]
-]
-// Skills: [name, category]. Logos come from js/logos.js; names without one get an icon.
-const SKILLS = [
-  ['HTML5', 'Frontend'], ['CSS3', 'Frontend'], ['JavaScript', 'Frontend'], ['TypeScript', 'Frontend'], ['React', 'Frontend'], ['Tailwind', 'Frontend'],
-  ['Node.js', 'Backend'], ['Electron', 'Backend'], ['SQLite', 'Backend'], ['REST APIs', 'Backend'], ['PHP', 'Backend'], ['MySQL', 'Backend'],
-  ['Windows', 'IT'], ['Networking', 'IT'], ['Hardware', 'IT'], ['Help desk', 'IT'], ['ServiceNow', 'IT'], ['Oracle', 'IT'], ['Cloudflare', 'Tools'], ['AV & streaming', 'IT'],
-  ['Git', 'Tools'], ['GitHub', 'Tools'], ['VS Code', 'Tools'], ['Figma', 'Tools'], ['Claude', 'Tools'], ['ChatGPT', 'Tools']
-]
-// Timeline: [when, role, place, description, isCurrent, icon]
-const TIMELINE = [
-  ['Now', 'Software and Web Developer', 'Independent, building CueDeck, RGB Digital Signage, WorkHub: IT Access, Inventory and HR Requisition', 'Designing and building CueDeck end to end: desktop app, multi-screen output, phone remote, offline licensing and the issuing tool.', true, 'code'],
-  ['Earlier', 'Information Technology', 'IT support and systems', 'Hands-on IT work with users, computers and networks: the grounding for software that people can run without calling for help.', false, 'server']
-]
-// CueDeck screenshots in img/: [file, title, caption]
-const SHOTS = [
-  ['cuedeck-live.webp', 'Going live', 'Service mode with a countdown on the audience screen: the live preview on the right, the elapsed timer, Up next, and End Live, Freeze and Black screen within reach.'],
-  ['cuedeck-service.webp', 'Service order', 'A saved Saturday service: the order on the left, the selected slide in the middle, run sheet, chord charts and sermon notes one click away.'],
-  ['cuedeck-songs.webp', 'Songs and arrangements', 'Slides grouped by verse and chorus, saved arrangements per service, and a Lyrics or Chords switch for the stage display.'],
-  ['cuedeck-bible.webp', 'Bible', 'Books, chapters and verses side by side, here in Magandang Balita Biblia. Click a verse to send it; Ctrl and Shift pick several.'],
-  ['cuedeck-countdown.webp', 'Countdown screen', 'One of the built-in countdown designs, full screen on the audience output before the service starts.']
-]
-/* ===== END OF CONTENT ===== */
+<dialog class="lightbox" id="lightbox" aria-label="Screenshot">
+  <button class="modal__close" type="button" data-close aria-label="Close"><svg><use href="#i-x"/></svg></button>
+  <img alt="">
+  <p class="lightbox__cap"></p>
+</dialog>
 
-const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
-const $ = (id) => document.getElementById(id)
-const still = matchMedia('(prefers-reduced-motion: reduce)').matches
-
-/* line icons */
-const P = {
-  menu: '<path d="M4 7h16M4 12h16M4 17h16"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>',
-  monitor: '<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>', grid: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
-  tool: '<path d="M14.7 6.3a4 4 0 0 0 5 5L13 18l-3 3-4-4 3-3z"/><path d="M4 20l2-2"/>', user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
-  brief: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>', mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
-  code: '<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/>', arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>', chat: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',
-  image: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/>', list: '<path d="M4 6h10M4 12h10M4 18h7M17 14l4 3-4 3z"/>',
-  zoom: '<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/>', left: '<path d="M15 6l-6 6 6 6"/>', right: '<path d="M9 6l6 6-6 6"/>', up: '<path d="M12 19V5M6 11l6-6 6 6"/>',
-  info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>', check: '<path d="M5 12l5 5 9-10"/>', layers: '<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
-  video: '<rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/>', present: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8M10 8l4 2-4 2z"/>',
-  music: '<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>', phone: '<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
-  shield: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>', globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
-  ext: '<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>', play: '<circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z"/>',
-  rocket: '<path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2M9 15l-3-3c1-4 4-8 11-9-1 7-5 10-9 11z"/><circle cx="14.5" cy="9.5" r="1.5"/>', tv: '<rect x="2" y="5" width="20" height="13" rx="2"/><path d="M8 21h8M7 9h6M7 13h10"/>',
-  clipboard: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/>', key: '<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/>',
-  cart: '<circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12h11.5L22 7H6.2"/>', headset: '<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/><path d="M19 20a3 3 0 0 1-3 2h-3"/>',
-  spark: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/>', ear: '<path d="M6 9a6 6 0 1 1 12 0c0 3-2 4-3 5.5S14 18 12 20a3 3 0 0 1-5-1"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 1.5-1.5 2-1.5 3"/>',
-  pen: '<path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/>', buoy: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M5.6 5.6l3.6 3.6M14.8 14.8l3.6 3.6M18.4 5.6l-3.6 3.6M9.2 14.8l-3.6 3.6"/>',
-  server: '<rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/>', clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
-  copy: '<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/>', send: '<path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/>',
-  wifi: '<path d="M2 9a15 15 0 0 1 20 0M5 13a10 10 0 0 1 14 0M8.5 16.5a5 5 0 0 1 7 0M12 20h.01"/>', cpu: '<rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',
-  plug: '<path d="M9 2v6M15 2v6M6 8h12v4a6 6 0 0 1-12 0zM12 18v4"/>', ticket: '<path d="M3 8a2 2 0 0 0 0 4v0a2 2 0 0 0 0 4v2h18v-2a2 2 0 0 1 0-4 2 2 0 0 1 0-4V6H3z"/><path d="M13 6v12" stroke-dasharray="2 2"/>',
-  bot: '<rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9 17h6"/>', github: '<path d="M9 19c-4 1.5-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/>',
-  linkedin: '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7h.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/>', facebook: '<path d="M15 3h-2a4 4 0 0 0-4 4v3H6v4h3v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h2z"/>'
-}
-const ic = (n, cls = '') => `<svg class="ic ${cls}" viewBox="0 0 24 24" aria-hidden="true">${P[n] || ''}</svg>`
-const paint = (root) => root.querySelectorAll('i[data-ic]').forEach((el) => { const t = document.createElement('template'); t.innerHTML = ic(el.dataset.ic, el.className).trim(); const s = t.content.firstChild; if (el.getAttribute('style')) s.setAttribute('style', el.getAttribute('style')); el.replaceWith(s) })
-
-/* navigation */
-const NAV = [['work', 'Portfolio', 'monitor', '#4ea6ef'], ['skills', 'Expertise', 'tool', '#5fd08a'], ['about', 'About', 'user', '#b48cf2'], ['timeline', 'Experience', 'brief', '#f08a4b']]
-$('menu').innerHTML = NAV.map(([h, t, i, c]) => `<a href="#${h}" style="--c:${c}">${ic(i)}<span>${t}</span></a>`).join('') + `<a class="cta" href="#contact">${ic('mail')}<span>Contact</span></a>`
-$('panel').innerHTML = NAV.map(([h, t, i, c]) => `<a href="#${h}" style="--c:${c}">${ic(i)}${t}<small>${ic('right')}</small></a>`).join('') + `<a class="cta" href="#contact">${ic('mail')}Contact me</a>`
-$('flinks').innerHTML = NAV.concat([['contact', 'Contact', 'mail']]).map(([h, t, i]) => `<li><a href="#${h}">${ic(i)}${t}</a></li>`).join('')
-const drawer = $('drawer'), burger = $('burger')
-const setMenu = (open) => {
-  drawer.classList.toggle('open', open); drawer.setAttribute('aria-hidden', !open)
-  burger.setAttribute('aria-expanded', open); burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu')
-  burger.innerHTML = ic(open ? 'x' : 'menu'); document.body.classList.toggle('lock', open)
-  if (open) drawer.querySelector('a').focus()
-}
-burger.addEventListener('click', () => setMenu(!drawer.classList.contains('open')))
-drawer.addEventListener('click', (e) => { if (e.target === drawer || e.target.closest('a')) setMenu(false) })
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawer.classList.contains('open')) { setMenu(false); burger.focus() } })
-matchMedia('(min-width: 961px)').addEventListener('change', (e) => { if (e.matches) setMenu(false) })
-
-/* hero */
-$('chips').innerHTML = [['JavaScript', 'code'], ['Node.js', 'server'], ['Electron', 'monitor'], ['Desktop apps', 'grid'], ['IT support', 'headset'], ['Offline-first', 'wifi']].map(([t, i]) => `<li>${ic(i)}${esc(t)}</li>`).join('')
-const STATS = [['layers', '#4ea6ef', 3, 'CueDeck plans: Free, Pro and Studio'], ['wifi', '#5fd08a', 0, 'internet needed to run or activate it'], ['grid', '#f08a4b', 10, 'modules, from songs to streaming'], ['rocket', '#b48cf2', 3, 'products in active development']]
-$('stats').innerHTML = STATS.map(([i, c, n, t], k) => `<div class="rv" style="--d:${0.05 * k}s">${ic(i).replace('class="ic ', `style="--c:${c}" class="ic `)}<b data-n="${n}">${n}</b><span>${esc(t)}</span></div>`).join('')
-
-/* CueDeck sample service */
-const CUES = [
-  ['09:58', 'Countdown', 'Service starts', 'Welcome!<small>Service begins in 2 minutes</small>', 'Let us worship together', 'Band: intro on G'],
-  ['10:00', 'Welcome', 'Announcements', 'Let us worship together<small>Grace Fellowship</small>', 'Great is Thy faithfulness', 'Pastor: welcome, 2 min'],
-  ['10:03', 'Song', 'Great Is Thy Faithfulness', 'Great is Thy faithfulness,<br>O God my Father', 'There is no shadow of turning with Thee', '<em>D</em> Great is Thy <em>G</em> faithfulness'],
-  ['10:03', 'Song', 'Verse 1, line 2', 'There is no shadow<br>of turning with Thee', 'Psalm 23:1', '<em>A</em> no shadow of <em>D</em> turning'],
-  ['10:12', 'Scripture', 'Psalm 23:1 (KJV)', 'The LORD is my shepherd;<br>I shall not want.<small>Psalm 23:1</small>', 'Message', 'Reader: Psalm 23'],
-  ['10:15', 'Message', 'Sermon notes', 'He restores my soul<small>Message</small>', 'Countdown', 'Notes: point 1 of 3']
-]
-let cue = 2, secs = 3 * 60 + 12
-const show = () => {
-  const c = CUES[cue]
-  $('sheet').innerHTML = CUES.filter((x, i) => i !== 3).map((x) => {
-    const i = CUES.indexOf(x), on = i === cue || (cue === 3 && i === 2)
-    return `<li class="${on ? 'on' : ''}"><span>${x[0]}</span><div>${esc(x[1])}<small>${esc(x[2])}</small></div></li>`
-  }).join('')
-  $('screen').innerHTML = c[3]; $('next').textContent = c[4]; $('stage').innerHTML = c[5]
-  $('pos').textContent = `Cue ${cue + 1} of ${CUES.length}`
-}
-show()
-
-/* hero tabs: Screens first, then the sample service */
-let si = 0, tab = 'scr', auto = !still
-const setCount = () => { $('tcnt').textContent = tab === 'scr' ? `Screen ${si + 1} of ${SHOTS.length}` : 'Sample service' }
-const drawShot = () => {
-  const [f, t, c] = SHOTS[si], im = $('simg')
-  const swap = () => { im.src = 'img/' + f; im.alt = 'CueDeck: ' + t; im.classList.remove('fade') }
-  if (still || !im.complete) swap(); else { im.classList.add('fade'); setTimeout(swap, 220) }
-  $('sbtn').dataset.i = si
-  $('stxt').innerHTML = `<b>${esc(t)}</b>${esc(c)}`
-  $('sdots').innerHTML = SHOTS.map((x, i) => `<button type="button" data-d="${i}" aria-label="${esc(x[1])}" aria-current="${i === si}"></button>`).join('')
-  setCount()
-}
-const step = (d) => { si = (si + d + SHOTS.length) % SHOTS.length; drawShot() }
-const setTab = (t) => {
-  tab = t
-  $('t-svc').setAttribute('aria-selected', t === 'svc'); $('t-scr').setAttribute('aria-selected', t === 'scr')
-  $('p-svc').hidden = t !== 'svc'; $('p-scr').hidden = t !== 'scr'; setCount()
-}
-drawShot()
-$('t-svc').addEventListener('click', () => setTab('svc'))
-$('t-scr').addEventListener('click', () => setTab('scr'))
-$('sprev').addEventListener('click', () => { auto = false; step(-1) })
-$('snext').addEventListener('click', () => { auto = false; step(1) })
-$('sdots').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; auto = false; si = +b.dataset.d; drawShot() })
-$('p-scr').addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { auto = false; step(1) } if (e.key === 'ArrowLeft') { auto = false; step(-1) } })
-SHOTS.forEach(([f]) => { const im = new Image(); im.src = 'img/' + f })
-setInterval(() => {
-  secs++
-  $('clock').textContent = `${String(Math.floor(secs / 60)).padStart(2, '0')}:${String(secs % 60).padStart(2, '0')}`
-  if (still || document.hidden) return
-  if (tab === 'svc' && secs % 4 === 0) { cue = (cue + 1) % CUES.length; show() }
-  if (tab === 'scr' && auto && secs % 5 === 0) step(1)
-}, 1000)
-
-/* projects */
-const col = { blue: 'var(--blue)', orange: 'var(--orange)' }
-const PC = { tv: ['#14b8a6', '#0e7c72'], clipboard: ['#8b5cf6', '#6d3fd1'], key: ['#2a86dc', '#1768b4'], phone: ['#2a86dc', '#1768b4'], cart: ['#f08a4b', '#d0601f'] }
-const thumbs = {
-  sign: '<div style="display:grid;grid-template-columns:1.4fr 1fr;gap:8px;width:100%"><div class="mini" style="aspect-ratio:16/10;background:linear-gradient(135deg,#ff4d6d,#7c3aed 50%,#06b6d4);font-size:13px;font-weight:700;color:#fff">Welcome<br>Lobby display</div><div style="display:grid;gap:8px"><div class="mini" style="aspect-ratio:auto;background:#142034">09:00 Briefing</div><div class="mini" style="aspect-ratio:auto;background:#142034">Notices</div></div></div>',
-  hub: '<div style="width:100%;display:grid;gap:7px">' + [['IT access request', '#4ea6ef', 'Approved'], ['Laptop, asset #A-1042', '#5fd08a', 'In stock'], ['HR requisition', '#f08a4b', 'Pending']].map(([a, c, b]) => `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;border-radius:8px;background:#142034;border:1px solid #2a3a57;font-size:12px;color:#dbe4f0"><span>${a}</span><span style="color:${c};font-weight:600;white-space:nowrap">${b}</span></div>`).join('') + '</div>',
-  lic: '<div class="term">$ npm run license issue<br><span style="color:#4ea6ef">plan</span> pro · <span style="color:#4ea6ef">seats</span> 1<br><span style="color:#9be3b5">✓ signed CDLIC1…</span></div>',
-  remote: '<div style="width:96px;height:150px;border-radius:16px;background:#0a0e14;border:2px solid #2a3a57;padding:10px 8px;display:grid;gap:6px;align-content:start"><div class="mini" style="aspect-ratio:16/9;font-size:8px">Great is Thy faithfulness</div><div style="height:34px;border-radius:8px;background:#1768b4;color:#fff;font:600 11px/34px Poppins;text-align:center">Next</div><div style="height:26px;border-radius:8px;background:#22304a;color:#cfd9e8;font:500 10px/26px Inter;text-align:center">Black</div></div>',
-  shop: '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;width:100%"><div class="plan" style="--c:#4ea6ef"><b>Free</b>$0</div><div class="plan" style="--c:#f08a4b"><b>Pro</b>$20</div><div class="plan" style="--c:#b48cf2"><b>Studio</b>$25</div></div>'
-}
-const card = ([st, sc, t, d, tags, url, icn, th], k) => {
-  const [c1, c2] = PC[icn] || ['#2a86dc', '#1768b4']
-  const go = url ? `<a class="btn b1" href="${esc(url)}" target="_blank" rel="noopener" aria-label="Visit website: ${esc(t)}">${ic('globe')}Visit Website${ic('ext', 'mv')}</a>` : `<a class="btn b1" href="#contact" aria-label="Request a demo of ${esc(t)}">${ic('play')}Request a demo${ic('arrow', 'mv')}</a>`
-  return `<article class="card rv" style="--d:${0.08 * k}s"><div class="thumb">${thumbs[th] || ''}</div><div class="txt"><div class="ptop"><span class="plogo" style="--c1:${c1};--c2:${c2}">${ic(icn)}</span><div><span class="status" style="--c:${col[sc] || col.blue}">${esc(st)}</span><h3>${esc(t)}</h3></div></div><p>${esc(d)}</p><ul class="tags">${tags.map((g) => `<li>#${esc(g)}</li>`).join('')}</ul><div class="acts">${go}</div></div></article>`
-}
-$('groups').innerHTML = GROUPS.map(([g, gi, items]) => `<h3 class="grp rv">${ic(gi)}${esc(g)}</h3><div class="cards">${items.map(card).join('')}</div>`).join('')
-$('fproj').innerHTML = [['CueDeck', CONFIG.cuedeckUrl]].concat(GROUPS[0][2].map((p) => [p[2], p[5]])).map(([t, u]) => `<li><a href="${u ? esc(u) : '#work'}"${u ? ' target="_blank" rel="noopener"' : ''}>${ic(u ? 'ext' : 'arrow')}${esc(t)}</a></li>`).join('')
-if (CONFIG.cuedeckUrl) $('cuedeck-link').href = CONFIG.cuedeckUrl
-
-/* skills with real logos */
-const LOGOS = window.LOGOS || {}
-const GEN = { 'REST APIs': ['plug', '#1768b4'], 'Networking': ['wifi', '#0f8a8a'], 'Hardware': ['cpu', '#c95f22'], 'Help desk': ['headset', '#c95f22'], 'AV & streaming': ['video', '#c95f22'], 'ServiceNow': ['ticket', '#62a85a'], 'ChatGPT': ['bot', '#10a37f'] }
-const cats = [['All', 'grid', '#4ea6ef'], ['Frontend', 'monitor', '#4ea6ef'], ['Backend', 'server', '#5fd08a'], ['IT', 'headset', '#f08a4b'], ['Tools', 'tool', '#b48cf2']]
-const names = { All: 'All', Frontend: 'Frontend', Backend: 'Backend & desktop', IT: 'IT & systems', Tools: 'Tools & AI' }
-let cat = 'All'
-try { cat = localStorage.getItem('rb-skill') || 'All' } catch (e) {}
-if (!cats.some(([c]) => c === cat)) cat = 'All'
-const drawSkills = () => {
-  $('tabs').innerHTML = cats.map(([c, i, k]) => `<button type="button" data-c="${c}" aria-pressed="${c === cat}" style="--c:${k}">${ic(i)}${esc(names[c])}<b>${c === 'All' ? SKILLS.length : SKILLS.filter((s) => s[1] === c).length}</b></button>`).join('')
-  $('skillgrid').innerHTML = SKILLS.filter(([, c]) => cat === 'All' || c === cat).map(([n, c], k) => {
-    const g = GEN[n], logo = LOGOS[n] ? LOGOS[n] : ic(g ? g[0] : 'code').replace('class="ic ', `style="--c:${g ? g[1] : '#1768b4'}" class="ic `)
-    return `<li style="animation-delay:${still ? 0 : k * 0.025}s"><span class="logo${n === 'Oracle' ? ' wide' : ''}">${logo}</span><b>${esc(n)}</b><small>${esc(names[c])}</small></li>`
-  }).join('')
-}
-drawSkills()
-$('tabs').addEventListener('click', (e) => {
-  const b = e.target.closest('button'); if (!b) return
-  cat = b.dataset.c; try { localStorage.setItem('rb-skill', cat) } catch (er) {}
-  drawSkills()
-})
-
-/* about, timeline, contact */
-$('social').innerHTML = CONFIG.social.filter(([, u]) => u).map(([n, u, i]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${ic(i)}${esc(n)}</a>`).join('')
-$('tl').innerHTML = TIMELINE.map(([w, r, p, d, now, i], k) => `<li class="rv ${now ? 'now' : ''}" style="--d:${0.1 * k}s"><div class="when">${esc(w)}</div><div class="dot">${ic(i || 'brief')}</div><div class="what"><div class="box"><h3>${esc(r)}</h3><div class="at">${ic('brief')}<span>${esc(p)}</span></div><p>${esc(d)}</p></div></div></li>`).join('')
-$('mail').textContent = CONFIG.email
-$('mail').href = 'mailto:' + CONFIG.email
-$('yr').textContent = new Date().getFullYear()
-$('copy').addEventListener('click', async () => {
-  const b = $('copy')
-  try { await navigator.clipboard.writeText(CONFIG.email); b.lastElementChild.textContent = 'Copied' } catch (e) { b.lastElementChild.textContent = 'Select and copy' }
-  setTimeout(() => { b.lastElementChild.textContent = 'Copy' }, 2000)
-})
-$('form').addEventListener('submit', (e) => {
-  e.preventDefault()
-  const n = $('f-name').value.trim(), m = $('f-email').value.trim(), t = $('f-msg').value.trim()
-  if (!n || !/^\S+@\S+\.\S+$/.test(m) || !t) { $('msg').textContent = 'Please add your name, a valid email and a message.'; return }
-  location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent('Project enquiry from ' + n)}&body=${encodeURIComponent(t + '\n\n' + n + ' <' + m + '>')}`
-  $('msg').textContent = `Your email app should open with the message ready. If it doesn't, write to ${CONFIG.email}.`
-})
-
-/* lightbox */
-const zoom = $('zoom')
-let zi = 0
-const zshow = (i) => { zi = (i + SHOTS.length) % SHOTS.length; const [f, t, c] = SHOTS[zi]; $('zimg').src = 'img/' + f; $('zimg').alt = 'CueDeck: ' + t; $('zcap').textContent = `${t}. ${c}` }
-document.addEventListener('click', (e) => { const b = e.target.closest('.shot'); if (!b) return; zshow(+b.dataset.i); if (zoom.showModal) zoom.showModal() })
-$('zclose').addEventListener('click', () => zoom.close())
-$('zprev').addEventListener('click', () => zshow(zi - 1))
-$('znext').addEventListener('click', () => zshow(zi + 1))
-zoom.addEventListener('click', (e) => { if (e.target === zoom) zoom.close() })
-zoom.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') zshow(zi + 1); if (e.key === 'ArrowLeft') zshow(zi - 1) })
-
-paint(document)
-
-/* scroll effects: progress, nav shadow, active link, back to top */
-const prog = $('prog'), nav = $('nav'), totop = $('totop')
-const onScroll = () => {
-  const h = document.documentElement, max = h.scrollHeight - h.clientHeight
-  prog.style.transform = `scaleX(${max > 0 ? h.scrollTop / max : 0})`
-  nav.classList.toggle('up', h.scrollTop > 10); totop.classList.toggle('show', h.scrollTop > 700)
-}
-addEventListener('scroll', onScroll, { passive: true }); onScroll()
-totop.addEventListener('click', () => scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' }))
-const navLinks = [...document.querySelectorAll('.menu a, .panel a')]
-const spy = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) navLinks.forEach((a) => a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id)) }), { rootMargin: '-45% 0px -50% 0px' })
-document.querySelectorAll('section[id]').forEach((s) => spy.observe(s))
-
-/* reveal on scroll and count-up (everything stays visible without JS) */
-if (!still && 'IntersectionObserver' in window) {
-  document.documentElement.classList.add('rvon')
-  const count = (el) => { const n = +el.dataset.n; if (!n) return; const t0 = performance.now(); const f = (t) => { const p = Math.min(1, (t - t0) / 900); el.textContent = Math.round(n * (1 - (1 - p) ** 3)); if (p < 1) requestAnimationFrame(f) }; requestAnimationFrame(f) }
-  const rv = new IntersectionObserver((es) => es.forEach((en) => { if (!en.isIntersecting) return; en.target.classList.add('in'); en.target.querySelectorAll('b[data-n]').forEach(count); rv.unobserve(en.target) }), { rootMargin: '0px 0px -8% 0px', threshold: 0.08 })
-  document.querySelectorAll('.rv').forEach((el) => rv.observe(el))
-  setTimeout(() => document.querySelectorAll('.rv').forEach((el) => { const r = el.getBoundingClientRect(); if (r.top < innerHeight) el.classList.add('in') }), 60)
-}
-}
-</script>
+<div class="toast" role="status" aria-live="polite"></div>
+<div class="progress" aria-hidden="true"></div>
+<button class="to-top" type="button" aria-label="Back to top"><svg><use href="#i-arrow-up"/></svg></button>
+<script src="assets/screenshots/screenshots.js" defer></script>
+<script src="js/main.js?v=20261208e" defer></script>
 </body>
 </html>
