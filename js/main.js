@@ -34,7 +34,12 @@
     return false;
   };
   var asResult = function (rel) {
-    var exe = rel && !rel.draft && (rel.assets || []).filter(function (x) { return /\.exe$/i.test(x.name); })[0];
+    // Only files whose upload finished: a broken upload stays listed by GitHub (state "starter") but cannot be downloaded.
+    var exes = rel && !rel.draft ? (rel.assets || []).filter(function (x) {
+      return /\.exe$/i.test(x.name) && (!x.state || x.state === 'uploaded') && x.size > 0;
+    }) : [];
+    exes.sort(function (a, b) { return String(b.updated_at || '').localeCompare(String(a.updated_at || '')); });
+    var exe = exes[0];
     return exe ? { url: exe.browser_download_url, name: exe.name, size: exe.size, tag: rel.tag_name || '' } : null;
   };
   var findInstaller = function () {
