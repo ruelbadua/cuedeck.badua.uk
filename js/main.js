@@ -60,13 +60,17 @@
     window.addEventListener('scroll', onScroll, { passive: true });
     var toggle = nav.querySelector('.nav__toggle');
     if (toggle) {
-      toggle.addEventListener('click', function () {
-        var open = nav.classList.toggle('is-open');
+      var setMenu = function (open) {
+        nav.classList.toggle('is-open', open);
+        document.documentElement.classList.toggle('menu-open', open); // keep the page still behind the menu
         toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-      });
+      };
+      toggle.addEventListener('click', function () { setMenu(!nav.classList.contains('is-open')); });
       nav.querySelectorAll('.nav__links a').forEach(function (a) {
-        a.addEventListener('click', function () { nav.classList.remove('is-open'); toggle.setAttribute('aria-expanded', 'false'); });
+        a.addEventListener('click', function () { setMenu(false); });
       });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('is-open')) setMenu(false); });
+      window.addEventListener('resize', function () { if (innerWidth > 900 && nav.classList.contains('is-open')) setMenu(false); });
     }
   }
 
