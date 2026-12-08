@@ -4,7 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0f141c">
-  <meta name="color-scheme" content="dark">
+  <meta name="color-scheme" content="dark light">
+  <script>
+    /* Theme before first paint: the visitor's choice, else the device setting. */
+    (function () {
+      var t; try { t = localStorage.getItem('cuedeck-theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') t = window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
   <link rel="icon" href="assets/favicon/favicon.ico" sizes="48x48">
   <link rel="icon" href="assets/favicon/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png">
@@ -73,12 +81,14 @@
     <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></symbol>
     <symbol id="i-maximize" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></symbol>
     <symbol id="i-palette" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.65-.75 1.65-1.69 0-.44-.18-.84-.44-1.13-.29-.29-.44-.65-.44-1.13a1.64 1.64 0 0 1 1.67-1.67h2c3.05 0 5.55-2.5 5.55-5.55C21.97 6.01 17.46 2 12 2z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
   </defs>
 </svg>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <div class="container nav__inner">
-    <a class="nav__logo" href="index.html" aria-label="CueDeck home"><img src="assets/brand/logo-horizontal-on-dark.svg" alt="CueDeck" width="133" height="34"></a>
+    <a class="nav__logo" href="index.html" aria-label="CueDeck home"><img class="logo-d" src="assets/brand/logo-horizontal-on-dark.svg" alt="CueDeck" width="133" height="34"><img class="logo-l" src="assets/brand/logo-horizontal-on-light.svg" alt="CueDeck" width="133" height="34"></a>
     <ul class="nav__links">
       <li><a href="features.html"><svg><use href="#i-sparkles"/></svg>Features</a></li>
       <li><a href="index.html#stage"><svg><use href="#i-monitor"/></svg>Stage &amp; Remote</a></li>
@@ -89,9 +99,10 @@
       <li class="nav__mobile-only"><a href="#support" data-support><svg><use href="#i-heart"/></svg>Support the project</a></li>
     </ul>
     <div class="nav__cta">
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme" title="Switch to light theme"><svg class="theme-toggle__sun"><use href="#i-sun"/></svg><svg class="theme-toggle__moon"><use href="#i-moon"/></svg></button>
       <button class="btn btn--ghost btn--sm btn--icon" type="button" data-support aria-label="Support the project" title="Support the project"><svg><use href="#i-heart"/></svg></button>
       <a class="btn btn--ghost btn--sm" href="index.html#pricing"><svg><use href="#i-crown"/></svg>Buy Pro</a>
-      <a class="btn btn--primary btn--sm" href="download.html"><svg><use href="#i-download"/></svg>Download free</a>
+      <a class="btn btn--primary btn--sm nav__dl" href="download.html" aria-label="Download free"><svg><use href="#i-download"/></svg><span>Download free</span></a>
       <button class="nav__toggle" aria-label="Menu" aria-expanded="false"><span></span></button>
     </div>
   </div>
@@ -189,7 +200,7 @@
   <div class="container">
     <div class="footer__grid">
       <div class="footer__brand">
-        <img src="assets/brand/logo-horizontal-on-dark.svg" alt="CueDeck" width="140" height="36">
+        <img class="logo-d" src="assets/brand/logo-horizontal-on-dark.svg" alt="CueDeck" width="140" height="36"><img class="logo-l" src="assets/brand/logo-horizontal-on-light.svg" alt="CueDeck" width="140" height="36">
         <p>Offline worship presentation for churches. Songs, Scripture, slides, stage display and streaming, in one calm app built for Sunday.</p>
       </div>
       <div>

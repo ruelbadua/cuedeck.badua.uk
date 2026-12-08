@@ -785,3 +785,128 @@ main { animation: page-in .6s ease both; }
 
 @media (max-width: 900px) { .reveal { filter: none; transform: translateY(16px); } .reveal.is-in { transform: none; } }
 html.menu-open .to-top { opacity: 0; pointer-events: none; }
+
+/* ==========================================================================
+   Light and dark themes
+   Dark is the original design. Light overrides page surfaces only: the app
+   pictures (.app, .mock, .stage, .stream, .phone) stay dark, like CueDeck itself.
+   ========================================================================== */
+:root { color-scheme: dark; }
+.band { background: linear-gradient(180deg, transparent, rgba(15,20,28,.8) 20%, rgba(15,20,28,.8) 80%, transparent); }
+.logo-l { display: none; }
+
+/* Toggle button */
+.theme-toggle {
+  position: relative; width: 40px; height: 40px; flex: none; border-radius: 999px; cursor: pointer; overflow: hidden;
+  display: grid; place-items: center; background: rgba(255,255,255,.04); border: 1px solid var(--line-strong); color: var(--ink);
+  transition: background-color .25s, border-color .25s, transform .2s;
+}
+.theme-toggle:hover { background: rgba(255,255,255,.08); transform: translateY(-2px); }
+.theme-toggle svg { position: absolute; width: 19px; height: 19px; transition: transform .5s cubic-bezier(.2,.8,.2,1), opacity .35s; }
+.theme-toggle__sun { color: var(--cue-orange); opacity: 0; transform: rotate(-90deg) scale(.4); }
+.theme-toggle__moon { color: var(--mist); }
+[data-theme="light"] .theme-toggle__sun { opacity: 1; transform: none; }
+[data-theme="light"] .theme-toggle__moon { opacity: 0; transform: rotate(90deg) scale(.4); }
+.theme-toggle:hover .theme-toggle__moon { transform: rotate(-18deg); }
+[data-theme="light"] .theme-toggle:hover .theme-toggle__sun { transform: rotate(45deg); }
+
+/* Narrow phones: icon-only Download in the top bar, so the toggle fits */
+@media (max-width: 480px) {
+  .nav__inner { gap: 12px; }
+  .nav__logo img { height: 30px; }
+  .nav__dl { width: 40px; height: 40px; padding: 0; }
+  .nav__dl span { display: none; }
+  .nav__cta { gap: 8px; }
+}
+
+/* Smooth switch: circular reveal where supported, colour fade elsewhere */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+html.theme-fading, html.theme-fading *, html.theme-fading *::before, html.theme-fading *::after {
+  transition: background-color .45s ease, color .45s ease, border-color .45s ease, fill .45s ease !important;
+}
+
+/* ---------- Light theme ---------- */
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f5f8fc; --bg-2: #eef3f9; --panel: #ffffff; --raised: #f1f5fa;
+  --line: rgba(11,37,69,.1); --line-strong: rgba(11,37,69,.18);
+  --ink: #0b2545; --muted: #4f6079; --mist: #4f6079;
+  --grad-text: linear-gradient(100deg, #1768b4 0%, var(--cue-blue) 55%, #e0742f 115%);
+  --shadow-lg: 0 40px 90px -40px rgba(11,37,69,.45), 0 0 0 1px rgba(11,37,69,.08);
+}
+[data-theme="light"] .logo-d { display: none; }
+[data-theme="light"] .logo-l { display: block; }
+[data-theme="light"] ::selection { background: rgba(30,136,217,.22); }
+
+/* App pictures keep their dark look and text */
+[data-theme="light"] :is(.app, .mock, .stage, .stream, .phone, .lightbox, .float-chip) {
+  --ink: #eef2f8; --muted: #93a3b8; --mist: #a9bbd0; --line: rgba(169,187,208,.12); --line-strong: rgba(169,187,208,.22);
+  color: var(--ink);
+}
+[data-theme="light"] .float-chip { background: rgba(15,20,28,.9); }
+
+/* Atmosphere */
+[data-theme="light"] .glow { opacity: .45; }
+[data-theme="light"] .grid-bg { background-image: linear-gradient(rgba(11,37,69,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(11,37,69,.06) 1px, transparent 1px); }
+[data-theme="light"] .band { background: linear-gradient(180deg, transparent, #e8f0fa 20%, #e8f0fa 80%, transparent); }
+[data-theme="light"] .eyebrow { color: var(--deep-blue); }
+
+/* Navigation */
+[data-theme="light"] .nav.is-scrolled { background: rgba(255,255,255,.82); }
+[data-theme="light"] .nav__links a:hover, [data-theme="light"] .nav__links a[aria-current="page"] { background: rgba(11,37,69,.05); }
+[data-theme="light"] .nav__links a.is-active { background: rgba(30,136,217,.1); }
+[data-theme="light"] .nav__links a:hover svg, [data-theme="light"] .nav__links a.is-active svg { color: var(--cue-blue); }
+[data-theme="light"] .theme-toggle { background: #fff; }
+[data-theme="light"] .theme-toggle:hover { background: #fff7f1; border-color: rgba(240,138,75,.5); }
+@media (max-width: 900px) {
+  [data-theme="light"] .nav.is-open, [data-theme="light"] .nav.is-open .nav__links { background: #fff; }
+  [data-theme="light"] .nav.is-open .nav__links a { background: var(--bg); }
+}
+
+/* Buttons */
+[data-theme="light"] .btn--ghost { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(11,37,69,.06); }
+[data-theme="light"] .btn--ghost:hover { background: #f3f7fc; }
+[data-theme="light"] .btn::after { background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.5) 50%, transparent 70%); }
+[data-theme="light"] .tab { background: #fff; }
+
+/* Surfaces */
+[data-theme="light"] .hero__badge { background: rgba(255,255,255,.85); }
+[data-theme="light"] .strip { background: rgba(255,255,255,.7); }
+[data-theme="light"] .card { background: linear-gradient(180deg, #ffffff, #fafcfe); box-shadow: 0 10px 30px -18px rgba(11,37,69,.25); }
+[data-theme="light"] .card::before { background: radial-gradient(500px circle at var(--mx, 50%) var(--my, 0%), rgba(30,136,217,.08), transparent 40%); }
+[data-theme="light"] .checks li { color: #2a3d57; }
+[data-theme="light"] .stats, [data-theme="light"] .chip, [data-theme="light"] .table-wrap, [data-theme="light"] .inv__item { background: #fff; }
+[data-theme="light"] .inv__item:hover { background: #f6faff; }
+[data-theme="light"] .compare thead th { background: #f1f5fa; }
+[data-theme="light"] .plan { background: #fff; box-shadow: 0 16px 40px -26px rgba(11,37,69,.35); }
+[data-theme="light"] .plan--featured {
+  background: linear-gradient(180deg, #eef6ff, #ffffff 45%) padding-box,
+    conic-gradient(from var(--angle), rgba(30,136,217,.25), var(--cue-blue), var(--cue-orange), rgba(30,136,217,.25) 40%, rgba(30,136,217,.25)) border-box;
+  box-shadow: 0 30px 70px -30px rgba(30,136,217,.45);
+}
+[data-theme="light"] .promise { background: radial-gradient(800px circle at 0% 0%, rgba(30,136,217,.12), transparent 50%), radial-gradient(600px circle at 100% 100%, rgba(240,138,75,.12), transparent 50%), #fff; }
+[data-theme="light"] .faq details { background: #fff; }
+[data-theme="light"] .faq details[open] { background: #f6faff; }
+[data-theme="light"] .support-band { background: linear-gradient(100deg, #fff4ec, #eef6ff); }
+[data-theme="light"] .dl-card { background: radial-gradient(600px circle at 50% 0%, rgba(30,136,217,.12), transparent 60%), #fff; box-shadow: 0 40px 100px -50px rgba(30,136,217,.5); }
+[data-theme="light"] .code { background: var(--bg-2); color: var(--ink); }
+[data-theme="light"] .footer { background: var(--bg-2); }
+[data-theme="light"] .footer ul a { color: #2a3d57; }
+[data-theme="light"] .footer ul a:hover { color: var(--cue-blue); }
+[data-theme="light"] .cta .glow { opacity: .35; }
+
+/* Floating controls, toast, dialogs */
+[data-theme="light"] .to-top, [data-theme="light"] .toast { background: #fff; box-shadow: 0 14px 30px -12px rgba(11,37,69,.35); }
+[data-theme="light"] .modal::backdrop { background: rgba(11,37,69,.35); }
+[data-theme="light"] .modal__card { background: radial-gradient(600px circle at 0% 0%, rgba(240,138,75,.1), transparent 50%), radial-gradient(600px circle at 100% 100%, rgba(30,136,217,.1), transparent 50%), #fff; box-shadow: 0 50px 120px -40px rgba(11,37,69,.5); }
+[data-theme="light"] .modal__close { background: var(--bg-2); }
+[data-theme="light"] .support-qr { background: var(--bg); }
+[data-theme="light"] .support-qr__frame { box-shadow: 0 0 0 1px var(--line), 0 0 0 5px rgba(240,138,75,.2), 0 20px 50px -24px rgba(240,138,75,.6); }
+[data-theme="light"] .support-opt { background: #fff; }
+[data-theme="light"] .support-opt:hover { background: #f3f8ff; }
+[data-theme="light"] .tab[aria-selected="true"] { background: var(--grad); color: #fff; }
+
+/* Download button while the installer is being looked up */
+.btn.is-busy { cursor: progress; opacity: .85; }
+.btn.is-busy svg { animation: dl-bob .8s ease-in-out infinite alternate; }
+@keyframes dl-bob { to { transform: translateY(3px); } }

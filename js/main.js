@@ -15,27 +15,76 @@
 
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Download links: start with the releases page, then swap in the newest installer file so the click downloads it directly.
+  // Download links: find the newest Windows installer (.exe) on GitHub and download it directly.
+  // Looks at the latest release first, then at the release list (so a pre-release, or a newest release
+  // without an .exe, still works). The releases page is only opened if no installer can be found.
   var dlLinks = document.querySelectorAll('[data-download]');
-  dlLinks.forEach(function (a) { a.href = SITE.downloadUrl; a.target = '_blank'; a.rel = 'noopener'; });
-  if (dlLinks.length && window.fetch) {
-    fetch(SITE.releasesApi, { headers: { Accept: 'application/vnd.github+json' } })
-      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function (rel) {
-        var exe = (rel.assets || []).filter(function (x) { return /\.exe$/i.test(x.name); })[0];
-        if (!exe) return;
-        dlLinks.forEach(function (a) {
-          a.href = exe.browser_download_url;
-          a.removeAttribute('target');
-          a.setAttribute('download', exe.name);
-        });
-        var mb = (exe.size / 1048576).toFixed(0) + ' MB';
-        var ver = (rel.tag_name || '').replace(/^v/i, '');
-        document.querySelectorAll('[data-dl-info]').forEach(function (el) {
-          el.textContent = 'Version ' + ver + ' · ' + mb + ' · Windows installer (.exe)';
+  var pickExe = function (rel) {
+    return rel && !rel.draft && (rel.assets || []).filter(function (x) { return /\.exe$/i.test(x.name); })[0];
+  };
+  var getJson = function (url) {
+    return fetch(url, { headers: { Accept: 'application/vnd.github+json' } })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+  };
+  var findInstaller = function () {
+    try {
+      var cached = JSON.parse(sessionStorage.getItem('cuedeck-dl') || 'null');
+      if (cached && cached.url) return Promise.resolve(cached);
+    } catch (e) {}
+    var asResult = function (rel) {
+      var exe = pickExe(rel);
+      return exe ? { url: exe.browser_download_url, name: exe.name, size: exe.size, tag: rel.tag_name || '' } : null;
+    };
+    return getJson(SITE.releasesApi)
+      .then(asResult, function () { return null; })
+      .then(function (found) {
+        if (found) return found;
+        return getJson(SITE.releasesApi.replace(/\/latest$/, '') + '?per_page=15').then(function (list) {
+          for (var i = 0; i < list.length; i++) { var f = asResult(list[i]); if (f) return f; }
+          return null;
         });
       })
-      .catch(function () { /* Keep the releases page link if GitHub cannot be reached. */ });
+      .then(function (found) {
+        if (found) { try { sessionStorage.setItem('cuedeck-dl', JSON.stringify(found)); } catch (e) {} }
+        return found;
+      })
+      .catch(function () { return null; });
+  };
+  var applyInstaller = function (found) {
+    if (!found) return;
+    dlLinks.forEach(function (a) {
+      a.href = found.url;
+      a.removeAttribute('target');
+      a.setAttribute('download', found.name);
+    });
+    var ver = found.tag.replace(/^v/i, '');
+    var mb = found.size ? (found.size / 1048576).toFixed(0) + ' MB · ' : '';
+    document.querySelectorAll('[data-dl-info]').forEach(function (el) {
+      el.textContent = (ver ? 'Version ' + ver + ' · ' : '') + mb + 'Windows installer (.exe)';
+    });
+  };
+  if (dlLinks.length) {
+    var installer = window.fetch ? findInstaller() : Promise.resolve(null);
+    var ready = null;
+    installer.then(function (found) { ready = found; applyInstaller(found); });
+    dlLinks.forEach(function (a) {
+      a.href = SITE.downloadUrl;
+      a.addEventListener('click', function (e) {
+        if (ready) return; // The link already points at the .exe.
+        e.preventDefault();
+        if (a.classList.contains('is-busy')) return;
+        a.classList.add('is-busy');
+        a.setAttribute('aria-busy', 'true');
+        // Wait for the lookup (up to 8 seconds), then start the download, or open the releases page.
+        var timeout = new Promise(function (res) { setTimeout(function () { res(null); }, 8000); });
+        Promise.race([installer, timeout]).then(function (found) {
+          a.classList.remove('is-busy');
+          a.removeAttribute('aria-busy');
+          if (found) { applyInstaller(found); window.location.href = found.url; }
+          else window.open(SITE.releasesUrl, '_blank', 'noopener');
+        });
+      });
+    });
   }
   document.querySelectorAll('[data-releases]').forEach(function (a) { a.href = SITE.releasesUrl; a.target = '_blank'; a.rel = 'noopener'; });
 
@@ -51,6 +100,54 @@
 
   // Year
   document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
+
+  // --- Light / dark theme -----------------------------------------------------
+  // The <head> script already applied the saved choice (or the device setting) before the first paint.
+  var root = document.documentElement;
+  var themeMeta = document.querySelector('meta[name="theme-color"]');
+  function syncThemeUi() {
+    var light = root.getAttribute('data-theme') === 'light';
+    if (themeMeta) themeMeta.setAttribute('content', light ? '#f5f8fc' : '#0f141c');
+    document.querySelectorAll('[data-theme-toggle]').forEach(function (b) {
+      var label = light ? 'Switch to dark theme' : 'Switch to light theme';
+      b.setAttribute('aria-label', label); b.title = label;
+      b.setAttribute('aria-pressed', light ? 'true' : 'false');
+    });
+  }
+  function setTheme(t, save) {
+    root.setAttribute('data-theme', t);
+    if (save) { try { localStorage.setItem('cuedeck-theme', t); } catch (e) {} }
+    syncThemeUi();
+  }
+  syncThemeUi();
+  document.querySelectorAll('[data-theme-toggle]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      if (document.startViewTransition && !reduceMotion) {
+        // Circular reveal growing from the button
+        var r = b.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+        var end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+        var vt = document.startViewTransition(function () { setTheme(next, true); });
+        vt.ready.then(function () {
+          root.animate({ clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + end + 'px at ' + x + 'px ' + y + 'px)'] },
+            { duration: 650, easing: 'cubic-bezier(.2,.8,.2,1)', pseudoElement: '::view-transition-new(root)' });
+        }).catch(function () {});
+      } else {
+        root.classList.add('theme-fading');
+        setTheme(next, true);
+        setTimeout(function () { root.classList.remove('theme-fading'); }, 500);
+      }
+    });
+  });
+  // Follow the device setting until the visitor picks a theme themselves.
+  if (window.matchMedia) {
+    var mq = matchMedia('(prefers-color-scheme: light)');
+    var follow = function (e) {
+      var saved; try { saved = localStorage.getItem('cuedeck-theme'); } catch (err) {}
+      if (!saved) setTheme(e.matches ? 'light' : 'dark', false);
+    };
+    if (mq.addEventListener) mq.addEventListener('change', follow); else if (mq.addListener) mq.addListener(follow);
+  }
 
   // --- Navigation -----------------------------------------------------------
   var nav = document.querySelector('.nav');
