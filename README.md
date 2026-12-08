@@ -28,7 +28,7 @@ site.webmanifest      Web app manifest
 
 All in **`js/main.js`**, in the `SITE` block at the top:
 
-- `downloadUrl` and `releasesApi`: the Download button looks up the newest release of `ruelbadua/cuedeck-releases` that has a `.exe` attached (pre-releases count, drafts don't) and downloads that file directly. If the visitor clicks before the lookup finishes, the button waits for it (up to 8 seconds). Only when no installer can be found does it open the releases page. **Every release must have the Windows `.exe` uploaded under Assets.**
+- `downloadUrl` and `releasesApi`: the Download button looks at the releases of `ruelbadua/cuedeck-releases` and takes the highest version number that has a `.exe` attached (pre-releases count, drafts don't) and downloads that file directly. If the visitor clicks before the lookup finishes, the button waits for it (up to 8 seconds). Only when no installer can be found does it open the releases page. **Every release must have the Windows `.exe` uploaded under Assets.**
 - `releasesUrl`: the All releases / Release notes link.
 - `emailUser` and `emailDomain`: the address the Buy and Contact buttons open an e-mail to.
 

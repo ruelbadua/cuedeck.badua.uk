@@ -16,38 +16,35 @@
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // Download links: find the newest Windows installer (.exe) on GitHub and download it directly.
-  // Looks at the latest release first, then at the release list (so a pre-release, or a newest release
-  // without an .exe, still works). The releases page is only opened if no installer can be found.
+  // Reads the release list and takes the highest version number that has an .exe attached
+  // (pre-releases count, drafts don't). The releases page is only opened if no installer can be found.
   var dlLinks = document.querySelectorAll('[data-download]');
-  var pickExe = function (rel) {
-    return rel && !rel.draft && (rel.assets || []).filter(function (x) { return /\.exe$/i.test(x.name); })[0];
-  };
   var getJson = function (url) {
-    return fetch(url, { headers: { Accept: 'application/vnd.github+json' } })
+    return fetch(url, { cache: 'no-store', headers: { Accept: 'application/vnd.github+json' } })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
   };
+  var versionParts = function (tag) {
+    return String(tag || '').replace(/^[^0-9]*/, '').split(/[.\-+]/).map(function (n) { return parseInt(n, 10) || 0; });
+  };
+  var newer = function (a, b) { // true when tag a is a higher version than tag b
+    var x = versionParts(a), y = versionParts(b);
+    for (var i = 0; i < Math.max(x.length, y.length); i++) {
+      if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0);
+    }
+    return false;
+  };
+  var asResult = function (rel) {
+    var exe = rel && !rel.draft && (rel.assets || []).filter(function (x) { return /\.exe$/i.test(x.name); })[0];
+    return exe ? { url: exe.browser_download_url, name: exe.name, size: exe.size, tag: rel.tag_name || '' } : null;
+  };
   var findInstaller = function () {
-    try {
-      var cached = JSON.parse(sessionStorage.getItem('cuedeck-dl') || 'null');
-      if (cached && cached.url) return Promise.resolve(cached);
-    } catch (e) {}
-    var asResult = function (rel) {
-      var exe = pickExe(rel);
-      return exe ? { url: exe.browser_download_url, name: exe.name, size: exe.size, tag: rel.tag_name || '' } : null;
-    };
-    return getJson(SITE.releasesApi)
-      .then(asResult, function () { return null; })
-      .then(function (found) {
-        if (found) return found;
-        return getJson(SITE.releasesApi.replace(/\/latest$/, '') + '?per_page=15').then(function (list) {
-          for (var i = 0; i < list.length; i++) { var f = asResult(list[i]); if (f) return f; }
-          return null;
-        });
+    return getJson(SITE.releasesApi.replace(/\/latest$/, '') + '?per_page=30')
+      .then(function (list) {
+        var best = null;
+        list.forEach(function (rel) { var f = asResult(rel); if (f && (!best || newer(f.tag, best.tag))) best = f; });
+        return best;
       })
-      .then(function (found) {
-        if (found) { try { sessionStorage.setItem('cuedeck-dl', JSON.stringify(found)); } catch (e) {} }
-        return found;
-      })
+      .catch(function () { return getJson(SITE.releasesApi).then(asResult); })
       .catch(function () { return null; });
   };
   var applyInstaller = function (found) {
