@@ -59,11 +59,14 @@
         return found;
       })
       .catch(function () {
+        // GitHub's API is unavailable (e.g. its 60-an-hour limit). The fixed link always serves the newest
+        // release, so prefer it; the last installer this browser found may be an older version.
+        if (SITE.stableExe) return { url: SITE.stableExe, name: SITE.stableExe.split('/').pop(), size: 0, tag: '' };
         try {
           var last = JSON.parse(localStorage.getItem('cuedeck-last-installer') || 'null');
           if (last && last.url) return last;
         } catch (e) {}
-        return SITE.stableExe ? { url: SITE.stableExe, name: SITE.stableExe.split('/').pop(), size: 0, tag: '' } : null;
+        return null;
       });
   };
   var applyInstaller = function (found) {
@@ -76,7 +79,7 @@
     var ver = found.tag.replace(/^v/i, '');
     var mb = found.size ? (found.size / 1048576).toFixed(0) + ' MB · ' : '';
     document.querySelectorAll('[data-dl-info]').forEach(function (el) {
-      el.textContent = (ver ? 'Version ' + ver + ' · ' : '') + mb + 'Windows installer (.exe)';
+      el.textContent = (ver ? 'Version ' + ver : 'Latest version') + ' · ' + mb + 'Windows installer (.exe)';
     });
   };
   if (dlLinks.length) {
