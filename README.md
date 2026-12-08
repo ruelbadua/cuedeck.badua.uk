@@ -32,6 +32,11 @@ All in **`js/main.js`**, in the `SITE` block at the top:
 - `releasesUrl`: the All releases / Release notes link.
 - `emailUser` and `emailDomain`: the address the Buy and Contact buttons open an e-mail to.
 
+Other files you may want to change:
+
+- `assets/screenshots/`: app screenshots. Add the files and list them in `screenshots.js`; see the README in that folder for the slot names.
+- `assets/support/instapay-qr.png`: the GCash / InstaPay QR code in the **Support the project** dialog.
+
 Prices, plan features and FAQ text are plain HTML in `index.html` (`#pricing`, `#faq`) and in the comparison table in `features.html`.
 
 ## Brand
