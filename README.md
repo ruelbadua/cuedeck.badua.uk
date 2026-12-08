@@ -29,6 +29,7 @@ site.webmanifest      Web app manifest
 All in **`js/main.js`**, in the `SITE` block at the top:
 
 - `downloadUrl` and `releasesApi`: the Download button looks at the releases of `ruelbadua/cuedeck-releases` and takes the highest version number that has a `.exe` attached (pre-releases count, drafts don't) and downloads that file directly. If the visitor clicks before the lookup finishes, the button waits for it (up to 8 seconds). Only when no installer can be found does it open the releases page. **Every release must have the Windows `.exe` uploaded under Assets.**
+- `stableExe` (optional): a download link that never changes, used when GitHub's API can't be reached (it allows 60 look-ups an hour per visitor). It needs the installer to have the same file name in every release: set `artifactName: CueDeck-Setup.${ext}` under `nsis:` in the app's `electron-builder.yml`, then use `https://github.com/ruelbadua/cuedeck-releases/releases/latest/download/CueDeck-Setup.exe`.
 - `releasesUrl`: the All releases / Release notes link.
 - `emailUser` and `emailDomain`: the address the Buy and Contact buttons open an e-mail to.
 

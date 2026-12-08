@@ -8,6 +8,10 @@
     releasesUrl: 'https://github.com/ruelbadua/cuedeck-releases/releases',
     // The newest release is looked up here, and the Download button points straight at its .exe installer.
     releasesApi: 'https://api.github.com/repos/ruelbadua/cuedeck-releases/releases/latest',
+    // Optional: a download link that never changes, used when GitHub's API can't be asked (it allows 60
+    // look-ups an hour per visitor). Works once the installer has the same file name in every release, e.g.
+    // 'https://github.com/ruelbadua/cuedeck-releases/releases/latest/download/CueDeck-Setup.exe'
+    stableExe: 'https://github.com/ruelbadua/cuedeck-releases/releases/latest/download/CueDeck-Setup.exe',
     // Orders and support address, assembled at run time to keep simple scrapers away.
     emailUser: 'itpro.bhadz',
     emailDomain: 'gmail.com'
@@ -49,8 +53,18 @@
         list.forEach(function (rel) { var f = asResult(rel); if (f && (!best || newer(f.tag, best.tag))) best = f; });
         return best;
       })
-      .catch(function () { return getJson(SITE.releasesApi).then(asResult); })
-      .catch(function () { return null; });
+      .then(function (found) {
+        // Remember the last installer found, to fall back on when GitHub's API is unavailable.
+        if (found) { try { localStorage.setItem('cuedeck-last-installer', JSON.stringify(found)); } catch (e) {} }
+        return found;
+      })
+      .catch(function () {
+        try {
+          var last = JSON.parse(localStorage.getItem('cuedeck-last-installer') || 'null');
+          if (last && last.url) return last;
+        } catch (e) {}
+        return SITE.stableExe ? { url: SITE.stableExe, name: SITE.stableExe.split('/').pop(), size: 0, tag: '' } : null;
+      });
   };
   var applyInstaller = function (found) {
     if (!found) return;
